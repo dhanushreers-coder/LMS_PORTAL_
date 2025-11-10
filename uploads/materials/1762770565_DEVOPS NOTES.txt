@@ -1,0 +1,87 @@
+DEVOPS NOTES
+
+INTRODUCTION TO DEVOPS
+DevOps stands for Development and Operations. It is a culture and set of practices that bring software development (Dev) and IT operations (Ops) together. The main goal is to shorten the software development life cycle and provide continuous delivery with high quality.
+
+Goals of DevOps:
+
+Faster delivery of software
+
+Improved collaboration between teams
+
+Continuous integration and automation
+
+Reduced deployment failures
+
+Traditional development separates Dev and Ops teams. DevOps unites them, leading to faster feedback and continuous improvement.
+
+DEVOPS LIFE CYCLE
+The DevOps life cycle consists of the following phases:
+
+Plan – Define project requirements and features.
+
+Code – Develop and manage source code.
+
+Build – Compile and package the code.
+
+Test – Perform automated testing.
+
+Release – Prepare and deliver the software for deployment.
+
+Deploy – Deploy to production automatically.
+
+Operate and Monitor – Ensure application performance and reliability.
+
+Tools used in each stage:
+
+Plan: Jira, Trello
+
+Code: Git, GitHub
+
+Build: Maven, Gradle
+
+Test: JUnit, Selenium
+
+Release: Jenkins, GitLab CI
+
+Deploy: Docker, Kubernetes
+
+Monitor: Nagios, Prometheus, Grafana
+
+VERSION CONTROL SYSTEM (VCS)
+Version control is used to track changes in code, collaborate among developers, and revert to previous versions if needed.
+
+Types:
+
+Centralized (e.g., SVN)
+
+Distributed (e.g., Git)
+
+Common Git commands:
+
+git init – initialize repository
+
+git clone – clone remote repository
+
+git status – check file changes
+
+git add – stage changes
+
+git commit – save changes
+
+git push – upload to remote
+
+git pull – update from remote
+
+CONTINUOUS INTEGRATION (CI)
+Continuous Integration is a DevOps practice that merges code changes from multiple developers frequently and automatically builds and tests the application.
+
+Benefits of CI:
+
+Early detection of bugs
+
+Faster code integration
+
+Automated testing saves time
+
+Popular CI tools: Jenkins, GitLab CI, CircleCI, Travis CI.

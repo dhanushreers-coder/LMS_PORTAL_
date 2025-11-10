@@ -1,0 +1,143 @@
+[2025-11-10 11:01:01] Exception trace: #0 {main}
+[2025-11-10 11:01:04] Exception trace: #0 {main}
+[2025-11-10 11:01:07] Exception trace: #0 {main}
+[2025-11-10 11:01:10] Exception trace: #0 {main}
+[2025-11-10 11:01:36] Exception trace: #0 {main}
+[2025-11-10 11:06:32] Requested model: gemma2:latest | HTTP: 200 | curlErr: none
+[2025-11-10 11:06:32] Ollama raw response: {"model":"gemma2:latest","created_at":"2025-11-10T10:06:32.4602744Z","message":{"role":"assistant","content":"- The network layer is responsible for delivering data between hosts across a network. \n- It breaks down data into packets, forwards them to the destination using routing protocols, and handles error control and flow control.\n- Routing involves finding the best path for packets to travel from source to destination.\n- Packet switching, used by the network layer, treats each packet independently and allows data to take different paths.\n-  The network layer also aims to provide quality of service and security measures to ensure reliable and safe data transmission. \n\n\n"},"done":true,"done_reason":"stop","total_duration":25707975900,"load_duration":14438923400,"prompt_eval_count":725,"prompt_eval_duration":1435203000,"eval_count":109,"eval_duration":9283081800}
+[2025-11-10 11:06:32] Request headers: Array
+(
+    [Host] => localhost
+    [Connection] => keep-alive
+    [Content-Length] => 53
+    [sec-ch-ua-platform] => "Windows"
+    [User-Agent] => Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36
+    [sec-ch-ua] => "Chromium";v="142", "Google Chrome";v="142", "Not_A Brand";v="99"
+    [Content-Type] => application/x-www-form-urlencoded; charset=UTF-8
+    [sec-ch-ua-mobile] => ?0
+    [Accept] => */*
+    [Origin] => http://localhost
+    [Sec-Fetch-Site] => same-origin
+    [Sec-Fetch-Mode] => cors
+    [Sec-Fetch-Dest] => empty
+    [Referer] => http://localhost/LMSPORTAL/dashboard/student_materials.php
+    [Accept-Encoding] => gzip, deflate, br, zstd
+    [Accept-Language] => en-IN,en-GB;q=0.9,en-US;q=0.8,en;q=0.7,kn;q=0.6,hi;q=0.5
+    [Cookie] => Studio-88b15b61=8ca63c5f-a9c4-4882-a8d8-5ede8bc4364a; PHPSESSID=io4l3mqsch2ujoju9nskri81vu
+)
+
+[2025-11-10 11:07:26] Requested model: gemma2:latest | HTTP: 200 | curlErr: none
+[2025-11-10 11:07:26] Ollama raw response: {"model":"gemma2:latest","created_at":"2025-11-10T10:07:26.7433272Z","message":{"role":"assistant","content":"* The network layer in TCP/IP is responsible for delivering data between hosts.\n* It packetize data from the transport layer, routes packets to their destination, and forwards them through routers.\n* Other key services include error control, flow control, congestion control, quality of service, and security.\n*  The network layer uses packet switching, where data is divided into packets that can take different paths to reach their destination.\n* Routers act like switches at the network layer, connecting input ports to output ports based on routing tables.\n\n\n"},"done":true,"done_reason":"stop","total_duration":11771119200,"load_duration":406461100,"prompt_eval_count":725,"prompt_eval_duration":1215109000,"eval_count":113,"eval_duration":9524755100}
+[2025-11-10 11:07:26] Request headers: Array
+(
+    [Host] => localhost
+    [Connection] => keep-alive
+    [Content-Length] => 53
+    [sec-ch-ua-platform] => "Windows"
+    [User-Agent] => Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36
+    [sec-ch-ua] => "Chromium";v="142", "Google Chrome";v="142", "Not_A Brand";v="99"
+    [Content-Type] => application/x-www-form-urlencoded; charset=UTF-8
+    [sec-ch-ua-mobile] => ?0
+    [Accept] => */*
+    [Origin] => http://localhost
+    [Sec-Fetch-Site] => same-origin
+    [Sec-Fetch-Mode] => cors
+    [Sec-Fetch-Dest] => empty
+    [Referer] => http://localhost/LMSPORTAL/dashboard/student_materials.php
+    [Accept-Encoding] => gzip, deflate, br, zstd
+    [Accept-Language] => en-IN,en-GB;q=0.9,en-US;q=0.8,en;q=0.7,kn;q=0.6,hi;q=0.5
+    [Cookie] => Studio-88b15b61=8ca63c5f-a9c4-4882-a8d8-5ede8bc4364a; PHPSESSID=io4l3mqsch2ujoju9nskri81vu
+)
+
+[2025-11-10 11:07:36] Requested model: gemma2:latest | HTTP: 200 | curlErr: none
+[2025-11-10 11:07:36] Ollama raw response: {"model":"gemma2:latest","created_at":"2025-11-10T10:07:36.6120702Z","message":{"role":"assistant","content":"* The network layer in TCP/IP is responsible for delivering data packets between hosts.\n* It provides services like packetizing (packaging data), routing (finding the best path), and forwarding (directing packets). \n* Other network layer services include error control, flow control, congestion control, quality of service, and security.\n* The network layer uses packet switching, where data is divided into packets and sent independently.\n* Routers act like switches, connecting input ports to output ports based on routing tables. \n\n\n"},"done":true,"done_reason":"stop","total_duration":18276548300,"load_duration":375960000,"prompt_eval_count":725,"prompt_eval_duration":81859200,"eval_count":109,"eval_duration":9237873000}
+[2025-11-10 11:07:36] Request headers: Array
+(
+    [Host] => localhost
+    [Connection] => keep-alive
+    [Content-Length] => 53
+    [sec-ch-ua-platform] => "Windows"
+    [User-Agent] => Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36
+    [sec-ch-ua] => "Chromium";v="142", "Google Chrome";v="142", "Not_A Brand";v="99"
+    [Content-Type] => application/x-www-form-urlencoded; charset=UTF-8
+    [sec-ch-ua-mobile] => ?0
+    [Accept] => */*
+    [Origin] => http://localhost
+    [Sec-Fetch-Site] => same-origin
+    [Sec-Fetch-Mode] => cors
+    [Sec-Fetch-Dest] => empty
+    [Referer] => http://localhost/LMSPORTAL/dashboard/student_materials.php
+    [Accept-Encoding] => gzip, deflate, br, zstd
+    [Accept-Language] => en-IN,en-GB;q=0.9,en-US;q=0.8,en;q=0.7,kn;q=0.6,hi;q=0.5
+    [Cookie] => Studio-88b15b61=8ca63c5f-a9c4-4882-a8d8-5ede8bc4364a; PHPSESSID=io4l3mqsch2ujoju9nskri81vu
+)
+
+[2025-11-10 11:11:51] Requested model: gemma2:latest | HTTP: 200 | curlErr: none
+[2025-11-10 11:11:51] Ollama raw response: {"model":"gemma2:latest","created_at":"2025-11-10T10:11:51.5743439Z","message":{"role":"assistant","content":"- The network layer in the TCP/IP protocol suite is responsible for host-to-host delivery of datagrams. \n- It provides services such as packetizing, routing, forwarding, error control, and flow control.\n- Congestion control is crucial in the network layer to manage the number of datagrams within a network area.\n- Quality of service (QoS) has become increasingly important for supporting applications like real-time multimedia communication.\n- Packet switching, where data is sent as packets, is used at the network layer, with routers acting as switches connecting input and output ports. \n\n\n"},"done":true,"done_reason":"stop","total_duration":14425446800,"load_duration":389914400,"prompt_eval_count":767,"prompt_eval_duration":2702439800,"eval_count":126,"eval_duration":10802411300}
+[2025-11-10 11:11:51] Request headers: Array
+(
+    [Host] => localhost
+    [Connection] => keep-alive
+    [Content-Length] => 53
+    [sec-ch-ua-platform] => "Windows"
+    [User-Agent] => Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36
+    [sec-ch-ua] => "Chromium";v="142", "Google Chrome";v="142", "Not_A Brand";v="99"
+    [Content-Type] => application/x-www-form-urlencoded; charset=UTF-8
+    [sec-ch-ua-mobile] => ?0
+    [Accept] => */*
+    [Origin] => http://localhost
+    [Sec-Fetch-Site] => same-origin
+    [Sec-Fetch-Mode] => cors
+    [Sec-Fetch-Dest] => empty
+    [Referer] => http://localhost/LMSPORTAL/dashboard/student_materials.php
+    [Accept-Encoding] => gzip, deflate, br, zstd
+    [Accept-Language] => en-IN,en-GB;q=0.9,en-US;q=0.8,en;q=0.7,kn;q=0.6,hi;q=0.5
+    [Cookie] => Studio-88b15b61=8ca63c5f-a9c4-4882-a8d8-5ede8bc4364a; PHPSESSID=io4l3mqsch2ujoju9nskri81vu
+)
+
+[2025-11-10 11:20:55] Requested model: gemma2:latest | HTTP: 200 | curlErr: none
+[2025-11-10 11:20:55] Ollama raw response: {"model":"gemma2:latest","created_at":"2025-11-10T10:20:55.6542879Z","message":{"role":"assistant","content":"* The network layer is responsible for host-to-host delivery of datagrams by providing services to the transport layer and receiving services from the data-link layer. \n* Key network layer functions include packetizing, routing, and forwarding datagrams.\n* Other important services offered by the network layer are error control, flow control, congestion control, quality of service, and security.\n* The network layer uses packet switching, where messages are divided into packets sent independently, allowing for different paths between source and destination.\n* Routers at the network layer function like switches, connecting input and output ports to forward packets based on routing tables.  \n\n\n"},"done":true,"done_reason":"stop","total_duration":15232313100,"load_duration":363757600,"prompt_eval_count":767,"prompt_eval_duration":2536896900,"eval_count":134,"eval_duration":11664253000}
+[2025-11-10 11:20:55] Request headers: Array
+(
+    [Host] => localhost
+    [Connection] => keep-alive
+    [Content-Length] => 53
+    [sec-ch-ua-platform] => "Windows"
+    [User-Agent] => Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36
+    [sec-ch-ua] => "Chromium";v="142", "Google Chrome";v="142", "Not_A Brand";v="99"
+    [Content-Type] => application/x-www-form-urlencoded; charset=UTF-8
+    [sec-ch-ua-mobile] => ?0
+    [Accept] => */*
+    [Origin] => http://localhost
+    [Sec-Fetch-Site] => same-origin
+    [Sec-Fetch-Mode] => cors
+    [Sec-Fetch-Dest] => empty
+    [Referer] => http://localhost/LMSPORTAL/dashboard/student_materials.php
+    [Accept-Encoding] => gzip, deflate, br, zstd
+    [Accept-Language] => en-IN,en-GB;q=0.9,en-US;q=0.8,en;q=0.7,kn;q=0.6,hi;q=0.5
+    [Cookie] => Studio-88b15b61=8ca63c5f-a9c4-4882-a8d8-5ede8bc4364a; PHPSESSID=io4l3mqsch2ujoju9nskri81vu
+)
+
+[2025-11-10 11:37:48] Requested model: gemma2:latest | HTTP: 200 | curlErr: none
+[2025-11-10 11:37:48] Ollama raw response: {"model":"gemma2:latest","created_at":"2025-11-10T10:37:48.5708196Z","message":{"role":"assistant","content":"* Software Engineering applies engineering principles to the development and maintenance of software systems.\n* Software can be categorized into system software, application software, embedded software, web software, and artificial intelligence software.\n* Good software is characterized by correctness, reliability, efficiency, maintainability, portability, and usability. \n* The Software Development Life Cycle (SDLC) outlines the steps involved in designing, developing, and testing software.\n* Different SDLC models exist, including Waterfall, Iterative, Spiral, V-Model, and Agile, each with its own advantages and disadvantages.  \n\n\n"},"done":true,"done_reason":"stop","total_duration":25744995400,"load_duration":13517197600,"prompt_eval_count":646,"prompt_eval_duration":1349499200,"eval_count":119,"eval_duration":10589031500}
+[2025-11-10 11:37:48] Request headers: Array
+(
+    [Host] => localhost
+    [Connection] => keep-alive
+    [Content-Length] => 55
+    [sec-ch-ua-platform] => "Windows"
+    [User-Agent] => Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36
+    [sec-ch-ua] => "Chromium";v="142", "Google Chrome";v="142", "Not_A Brand";v="99"
+    [Content-Type] => application/x-www-form-urlencoded; charset=UTF-8
+    [sec-ch-ua-mobile] => ?0
+    [Accept] => */*
+    [Origin] => http://localhost
+    [Sec-Fetch-Site] => same-origin
+    [Sec-Fetch-Mode] => cors
+    [Sec-Fetch-Dest] => empty
+    [Referer] => http://localhost/LMSPORTAL/dashboard/student_materials.php
+    [Accept-Encoding] => gzip, deflate, br, zstd
+    [Accept-Language] => en-IN,en-GB;q=0.9,en-US;q=0.8,en;q=0.7,kn;q=0.6,hi;q=0.5
+    [Cookie] => Studio-88b15b61=8ca63c5f-a9c4-4882-a8d8-5ede8bc4364a; PHPSESSID=k8gcs22eo6k75ug70ruh11pobo
+)
+

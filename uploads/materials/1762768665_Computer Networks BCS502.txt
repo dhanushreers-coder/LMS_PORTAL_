@@ -1,0 +1,1807 @@
+Computer Networks (BCS502)
+Department of CSE, CEC 1
+Module 3
+Network Layer
+Introduction to network layer
+The network layer in the TCP/IP protocol suite is responsible for the host-to-host delivery of
+datagrams. It provides services to the transport layer and receives services from the data-link
+layer.
+The following are the services provided by the network layer
+1. Packetizing
+The first duty of the network layer is definitely packetizing: encapsulating the
+payload(data received from upper layer) in a network-layer packet at the source and
+decapsulating the payload from the network-layer packet at the destination.
+2. Routing
+The network layer is responsible for routing the packet from its source to the destination.
+There will be more than one route from the source to the destination. The network layer
+is responsible for finding the best one among these possible routes.
+3. Forwarding
+Forwarding can be defined as the action applied by each router when a packet arrives at
+one of its interfaces. The decision-making table a router normally uses for applying this
+action is sometimes called the forwarding table and sometimes the routing table.
+Computer Networks (BCS502)
+Department of CSE, CEC 2
+Other Services
+1. Error Control
+2. Flow Control
+3. Congestion Control
+Congestion in the network layer is a situation in which too many datagrams are present in
+an area of the Internet. Congestion may occur if the number of datagrams sent by source
+computers is beyond the capacity of the network or routers.
+4. Quality of Service
+As the Internet has allowed new applications such as multimedia communication (in
+particular real-time communication of audio and video), the quality of service (QoS) of
+the communication has become more and more important. The Internet has thrived by
+providing better quality of service to support these applications.
+5. Security
+PACKET SWITCHING
+When the Internet was first designed, the network layer provided a connectionless service. Each
+packet is treated independently, with no relationship to other packets. The network layer’s role is
+to deliver packets from the source to the destination, and packets may take different paths to get
+there.
+Computer Networks (BCS502)
+Department of CSE, CEC 3
+At the network layer, routers act like switches, connecting an input port to one or more output
+ports, similar to how an electrical switch works. In data communication, there are two main
+switching types: circuit switching and packet switching. Circuit switching is mostly used at the
+physical layer, but at the network layer, only packet switching is used because data is sent as
+packets.
+When a message is sent from one device to another, it is divided into packets. The source sends
+these packets one by one, and the destination waits for all packets to arrive before reconstructing
+the message. To send the packets, the network uses two routing methods: the datagram
+approach and the virtual circuit approach.
+.
+Datagram Approach: Connectionless Service
+➔ When the network layer provides a connectionless service, each packet traveling in the
+Internet is an independent entity; there is no relationship between packets belonging to
+the same message.
+➔ The switches in this type of network are called routers.
+➔ A packet belonging to a message may be followed by a packet belonging to the same
+message or to a different message.
+➔ A packet may be followed by a packet coming from the same or from a different source.
+➔ Each packet is routed based on the information contained in its header: source and
+destination addresses. The destination address defines where it should go; the source
+address defines where it comes from. T
+➔ he router in this case routes the packet based only on the destination address. The source
+address may be used to send an error message to the source if the packet is discarded.
+➔ Figure shows the forwarding process in a router in this case. We have used symbolic
+addresses such as A and B.
+Computer Networks (BCS502)
+Department of CSE, CEC 4
+Virtual-Circuit Approach: Connection-Oriented Service
+➔ In a connection-oriented service (also called virtual-circuit approach), there is a relation-
+ship between all packets belonging to a message.
+➔ Before all datagrams in a message can be sent, a virtual connection should be set up to
+define the path for the datagrams.
+➔ After connection setup, the datagrams can all follow the same path.
+➔ In this type of service, not only must the packet contain the source and destination
+addresses, it must also contain a flow label, a virtual circuit identifier that defines the
+virtual path the packet should follow.
+Each packet is forwarded based on a label in the packet. In a connection-oriented design, we
+assume the packet has a label when it reaches the router. The router uses this label, also called a
+virtual circuit identifier, to decide where to send the packet next.
+Computer Networks (BCS502)
+Department of CSE, CEC 5
+To create a connection-oriented service, a three-phase process is used: setup, data transfer, and
+teardown.
+Setup Phase
+In the setup phase, a router creates an entry for a virtual circuit. For example, suppose source A
+needs to create a virtual circuit to destination B. Two auxiliary packets need to be exchanged
+between the sender and the receiver: the request packet and the acknowledgment packet.
+Request packet
+A request packet is sent from the source to the destination. This auxiliary packet carries the
+source and destination addresses.
+1. Source A sends a request packet to router R1.
+2. Router R1 receives the request packet. It knows that a packet going from A to B goes out
+through port 3. How the router has obtained this information is a point covered later. For
+the moment, assume that it knows the output port. The router creates an entry in its table
+for this virtual circuit, but it is only able to fill three of the four columns. The router
+assigns the incoming port (1) and chooses an avail- able incoming label (14) and the
+Computer Networks (BCS502)
+Department of CSE, CEC 6
+outgoing port (3). It does not yet know the outgo- ing label, which will be found during
+the acknowledgment step. The router then forwards the packet through port 3 to router
+R3.
+3. Router R3 receives the setup request packet. The same events happen here as at router
+R1; three columns of the table are completed: in this case, incoming port (1), incoming
+label (66), and outgoing port (3).
+4. Router R4 receives the setup request packet. Again, three columns are completed:
+incoming port (1), incoming label (22), and outgoing port (4).
+5. Destination B receives the setup packet, and if it is ready to receive packets from A, it
+assigns a label to the incoming packets that come from A, in this case 77. This label lets
+the destination know that the packets come from A, and not from other sources.
+Acknowledgment Packet
+A special packet, called the acknowledgment packet, completes the entries in the switching
+tables.
+1. The destination sends an acknowledgment to router R4. The acknowledgment carries the
+global source and destination addresses so the router knows which entry in the table is to
+be completed. The packet also carries label 77, chosen by the destination as the incoming
+label for packets from A. Router R4 uses this label to complete the outgoing label column
+for this entry. Note that 77 is the incoming label for destination B, but the outgoing label
+for router R4.
+2. Router R4 sends an acknowledgment to router R3 that contains its incoming label in the
+table, chosen in the setup phase. Router R3 uses this as the outgoing label in the table.
+3. Router R3 sends an acknowledgment to router R1 that contains its incoming label in the
+table, chosen in the setup phase. Router R1 uses this as the outgoing label in the table.
+Computer Networks (BCS502)
+Department of CSE, CEC 7
+4. Finally, router R1 sends an acknowledgment to source A that contains its incoming label
+in the table, chosen in the setup phase.
+5. The source uses this as the outgoing label for the data packets to be sent to destination B.
+Data-Transfer Phase
+The second phase is called the data-transfer phase. After all routers have created their forwarding
+table for a specific virtual circuit, then the network-layer packets belonging to one message can
+be sent one after another.
+Teardown Phase
+In the teardown phase, source A, after sending all packets to B, sends a special packet called a
+teardown packet. Destination B responds with a confirmation packet. All routers delete the
+corresponding entries from their tables.
+IPV4 ADDRESSES
+The identifier used in the IP layer of the TCP/IP protocol suite to identify the connection of each
+device to the Internet is called the Internet address or IP address. An IPv4 address is a 32-bit
+address that uniquely and universally defines the connection of a host or a router to the Internet.
+The IP address is the address of the connection, not the host or the router, because if the device is
+moved to another network, the IP address may be changed.
+IPv4 addresses are unique in the sense that each address defines one, and only one, connection to
+the Internet. If a device has two connections to the Internet, via two networks, it has two IPv4
+addresses. IPv4 addresses are universal in the sense that the addressing system must be accepted
+by any host that wants to be connected to the Internet.
+Address Space
+A protocol like IPv4 that defines addresses has an address space. An address space is the total
+number of addresses used by the protocol. If a protocol uses b bits to define an address, the
+address space is 2b because each bit can have two different values (0 or 1).
+IPv4 uses 32-bit addresses, which means that the address space is 232 or 4,294,967,296 (more
+than four billion). If there were no restrictions, more than 4 billion devices could be connected to
+the Internet.
+Notation
+There are three common notations to show an IPv4 address: binary notation (base 2), dotted-
+decimal notation (base 256), and hexadecimal notation (base 16). In binary notation, an IPv4
+address is displayed as 32 bits.
+To make the address more readable, one or more spaces are usually inserted between each octet
+(8 bits). Each octet is often referred to as a byte. To make the IPv4 address more compact and
+easier to read, it is usually written in decimal form with a decimal point (dot) separating the
+bytes. This format is referred to as dotted-decimal notation. Note that because each byte (octet) is
+only 8 bits, each number in the dotted-decimal notation is between 0 and 255. We sometimes see
+Computer Networks (BCS502)
+Department of CSE, CEC 8
+an IPv4 address in hexadecimal notation. Each hexadecimal digit is equivalent to four bits. This
+means that a 32-bit address has 8 hexadecimal digits. This notation is often used in network
+programming.
+Hierarchy in Addressing
+In any communication network that involves delivery, such as a telephone network or a postal
+network, the addressing system is hierarchical. In a postal network, the postal address (mailing
+address) includes the country, state, city, street, house number, and the name of the mail
+recipient. Similarly, a telephone number is divided into the country code, area code, local
+exchange, and the connection.
+A 32-bit IPv4 address is also hierarchical, but divided only into two parts. The first part of the
+address, called the prefix, defines the network; the second part of the address, called the suffix,
+defines the node (connection of a device to the Internet). Figure shows the prefix and suffix of a
+32-bit IPv4 address. The prefix length is n bits and the suffix length is (32 − n) bits.
+A prefix can be fixed length or variable length. The network identifier in the IPv4 was first
+designed as a fixed-length prefix. This scheme, which is now obsolete, is referred to as classful
+addressing. The new scheme, which is referred to as classless addressing, uses a variable-length
+network prefix. First, we briefly discuss classful addressing; then we concentrate on classless
+addressing.
+Computer Networks (BCS502)
+Department of CSE, CEC 9
+Classful Addressing
+➔ When the Internet started, an IPv4 address was designed with a fixed-length prefix, but to
+accommodate both small and large networks, three fixed-length prefixes were designed
+instead of one (n = 8, n = 16, and n = 24). The whole address space was divided into five
+classes (class A, B, C, D, and E). This scheme is referred to as classful addressing.
+➔ In class A, the network length is 8 bits, but since the first bit, which is 0, defines the class,
+we can have only seven bits as the network identifier. This means there are only 27 = 128
+networks in the world that can have a class A address.
+➔ In class B, the network length is 16 bits, but since the first two bits, which are (10)2,
+define the class, we can have only 14 bits as the network identifier. This means there are
+only 214 = 16,384 networks in the world that can have a class B address.
+➔ All addresses that start with (110)2 belong to class C. In class C, the network length is 24
+bits, but since three bits define the class, we can have only 21 bits as the network
+identifier. This means there are 221 = 2,097,152 networks in the world that can have a
+class C address.
+Class D is not divided into prefix and suffix. It is used for multicast addresses. All addresses that
+start with 1111 in binary belong to class E. As in Class D, Class E is not divided into prefix and
+suffix and is used as reserve.
+Address Depletion
+Classful addressing became obsolete due to address depletion. The inefficient distribution of
+addresses led to a rapid shortage. For example, Class A, which could only be assigned to 128
+organizations, provided more addresses (16.7 million per network) than most needed, resulting in
+wasted space. Class B, for midsize organizations, also had many unused addresses. Class C's
+flaw was offering too few addresses (256 per network), making it impractical for many
+companies. Class E was rarely used, leading to further waste.
+Computer Networks (BCS502)
+Department of CSE, CEC 10
+Subnetting and Supernetting
+Two strategies were proposed to address depletion: subnetting and supernetting. Subnetting
+divides large blocks (Class A or B) into smaller subnets with longer prefixes, but it failed
+because large organizations didn't want to share unused addresses. Supernetting combined
+multiple Class C blocks to create larger blocks for organizations needing more than 256
+addresses, but this made packet routing more complex and also proved ineffective.
+Advantage of Classful Addressing
+Although classful addressing had several problems and became obsolete, it had one advantage:
+Given an address, we can easily find the class of the address and, since the prefix length for each
+class is fixed, we can find the prefix length immediately.
+Classless Addressing
+Subnetting and supernetting didn't fully solve address depletion. As the Internet grew, it became
+clear that a larger address space was needed, leading to the development of IPv6 as a long-term
+solution. However, a short-term fix was classless addressing, which kept IPv4 but removed
+class boundaries to distribute addresses more fairly.
+ISPs played a role in this change, providing Internet access by subdividing large address ranges
+and assigning smaller blocks (1, 2, 4, etc.) to customers. Classless addressing, introduced in
+1996, allows for variable-length blocks of addresses (e.g., 1, 2, 4, or 128). The prefix of the
+address identifies the network, while the suffix identifies the device. The number of addresses in
+each block must be a power of 2, and the blocks are non-overlapping.
+In classless addressing, the prefix length is variable, ranging from 0 to 32. A shorter prefix
+indicates a larger network, while a longer prefix means a smaller network. Classless addressing
+can be applied to classful addressing by treating Class A as having a prefix of 8, Class B with a
+prefix of 16, and so on.
+Prefix Length and Slash Notation (CIDR)
+In classless addressing, the prefix length (n) is added to the address, separated by a slash, known
+as slash notation or CIDR (Classless Inter-Domain Routing). For example, in 167.199.170.82/27,
+"27" is the prefix length. This notation is necessary since the address alone does not define the
+block.
+To extract information from a classless address:
+Number of addresses = 2^(32 - n)
+First address: Keep the first n bits, set the rest to 0.
+Last address: Keep the first n bits, set the rest to 1.
+For 167.199.170.82/27, there are 32 addresses in the block.
+Computer Networks (BCS502)
+Department of CSE, CEC 11
+Extracting Information from an Address
+Given any address in the block, we normally like to know three pieces of information
+about the block to which the address belongs: the number of addresses, the first address
+in the block, and the last address. Since the value of prefix length, n, is given, we can
+easily find these three pieces of information, as shown in Figure 18.21.
+1. The number of addresses in the block is found as N = 232−n .
+2. To find the first address, we keep the n leftmost bits and set the (32 − n) rightmost bits
+all to 0s.
+3. To find the last address, we keep the n leftmost bits and set the (32 − n) rightmost bits all
+to 1s.
+Example 1
+A classless address is given as 167.199.170.82/27. We can find the above three pieces of
+information as follows. The number of addresses in the network is 232 − n = 25 = 32 addresses.
+Address Mask
+Another way to find the first and last addresses in the block is to use the address mask. The
+address mask is a 32-bit number in which the n leftmost bits are set to 1s and the rest of the bits
+(32 − n) are set to 0s. A computer can easily find the address mask because it is the complement
+of (232 − n − 1). The reason for defining a mask in this way is that it can be used by a computer
+program to extract the information in a block, using the three bit-wise operations NOT, AND,
+and OR.
+1. The number of addresses in the block N = NOT (mask) + 1.
+Computer Networks (BCS502)
+Department of CSE, CEC 12
+2. The first address in the block = (Any address in the block) AND (mask).
+3. The last address in the block = (Any address in the block) OR [(NOT (mask)].
+Example 2
+We repeat Example 1 using the mask. The mask in dotted-decimal notation is 256.256.256.224.
+The AND, OR, and NOT operations can be applied to individual bytes using calculators and
+applets at the book website.
+Example 3
+In classless addressing, an address cannot per se define the block the address belongs to. For
+example, the address 230.8.24.56 can belong to many blocks. Some of them are shown below
+with the value of the prefix associated with that block.
+Network Address
+The above examples show that, given any address, we can find all information about the block.
+The first address, the network address, is particularly important because it is used in routing a
+packet to its destination network. For the moment, let us assume that an internet is made of m
+networks and a router with m interfaces. When a packet arrives at the router from any source
+host, the router needs to know to which network the packet should be sent: from which interface
+the packet should be sent out. When the packet arrives at the network, it reaches its destination
+host using another strategy that we discuss later. Figure shows the idea.
+Computer Networks (BCS502)
+Department of CSE, CEC 13
+After the network address has been found, the router consults its forwarding table to find the
+corresponding interface from which the packet should be sent out. The network address is
+actually the identifier of the network; each network is identified by its network address.
+Block Allocation
+Block allocation is managed by the Internet Corporation for Assigned Names and Numbers
+(ICANN), which assigns large blocks of addresses to Internet Service Providers (ISPs) rather
+than individual users. For CIDR (Classless Inter-Domain Routing) to function correctly, two key
+restrictions are applied to the allocated block:
+1. The number of requested addresses, N, needs to be a power of 2. The reason is that N =
+232 − n or n = 32 − log2N. If N is not a power of 2, we cannot have an integer value for
+n.
+2. The requested block must be allocated where enough contiguous addresses are available.
+The first address in the block must be divisible by the total number of addresses. This
+ensures the first address is the prefix followed by (32 − n) zeros, making it divisible by
+the block size.
+first address = (prefix in decimal) × 232 − n = (prefix in decimal) × N.
+Example
+An ISP has requested a block of 1000 addresses. Since 1000 is not a power of 2, 1024 addresses
+are granted. The prefix length is calculated as n = 32 − log21024 = 22. An available block,
+18.14.12.0/22, is granted to the ISP. It can be seen that the first address in decimal is
+302,910,464, which is divisible by 1024.
+Subnetting
+More levels of hierarchy can be created using subnetting. An organization (or an ISP) that is
+granted a range of addresses may divide the range into several subranges and assign each
+subrange to a subnetwork (or subnet). Note that nothing stops the organization from creating
+more levels. A subnetwork can be divided into several sub-subnetworks. A sub-subnetwork can
+be divided into several sub-sub-subnetworks, and so on.
+Designing Subnets
+The subnetworks in a network should be carefully designed to enable the routing of pack
+ets. We assume the total number of addresses granted to the organization is N, the prefix
+length is n, the assigned number of addresses to each subnetwork is Nsub, and the prefix
+length for each subnetwork is nsub. Then the following steps need to be carefully followed
+to guarantee the proper operation of the subnetworks.
+1. The number of addresses in each subnetwork should be a power of 2.
+2. The prefix length for each subnetwork should be found using the following formula: first
+address = (prefix in decimal) × 232 − n = (prefix in decimal) × N.
+nsub = 32 − log2Nsub
+Computer Networks (BCS502)
+Department of CSE, CEC 14
+3. The starting address in each subnetwork should be divisible by the number of addresses
+in that subnetwork. This can be achieved if we first assign addresses to larger
+subnetworks.
+Finding Information about Each Subnetwork
+After designing the subnetworks, the information about each subnetwork, such as first and last
+address, can be found using the process we described to find the information about each network
+in the Internet.
+Computer Networks (BCS502)
+Department of CSE, CEC 15
+Address Aggregation
+One of the advantages of the CIDR strategy is address aggregation (sometimes called address
+summarization or route summarization). When blocks of addresses are combined to create a
+larger block, routing can be done based on the prefix of the larger block. ICANN assigns a large
+block of addresses to an ISP. Each ISP in turn divides its assigned block into smaller subblocks
+and grants the subblocks to its customers.
+Example
+Figure 18.24 shows how four small blocks of addresses are assigned to four organizations by an
+. The ISP combines these four blocks into one single block and advertises the larger block to
+the rest of the world. Any packet destined for this larger block should be sent to this ISP. It is the
+responsibility of the ISP to forward the packet to the appropriate organization. This is similar to
+routing we ISPcan find in a postal network. All packages coming from outside a country are sent
+first to the capital and then distributed to the corresponding destination.
+Special Addresses
+1. This-host Address (0.0.0.0/32): Used when a host doesn’t know its own address.
+2. Limited-broadcast Address (255.255.255.255/32): Used to send a datagram to all
+devices within a network. Routers block this outside the network.
+3. Loopback Address (127.0.0.0/8): Used for testing software on the same host; packets
+never leave the host.
+4. Private Addresses: Reserved for internal use (e.g., 10.0.0.0/8, 172.16.0.0/12,
+192.168.0.0/16, 169.254.0.0/16); used with NAT.
+5ps.
+Computer Networks (BCS502)
+Department of CSE, CEC 1
+Module 3
+Network Layer
+Introduction to network layer
+The network layer in the TCP/IP protocol suite is responsible for the host-to-host delivery of
+datagrams. It provides services to the transport layer and receives services from the data-link
+layer.
+The following are the services provided by the network layer
+1. Packetizing
+The first duty of the network layer is definitely packetizing: encapsulating the
+payload(data received from upper layer) in a network-layer packet at the source and
+decapsulating the payload from the network-layer packet at the destination.
+2. Routing
+The network layer is responsible for routing the packet from its source to the destination.
+There will be more than one route from the source to the destination. The network layer
+is responsible for finding the best one among these possible routes.
+3. Forwarding
+Forwarding can be defined as the action applied by each router when a packet arrives at
+one of its interfaces. The decision-making table a router normally uses for applying this
+action is sometimes called the forwarding table and sometimes the routing table.
+Computer Networks (BCS502)
+Department of CSE, CEC 2
+Other Services
+1. Error Control
+2. Flow Control
+3. Congestion Control
+Congestion in the network layer is a situation in which too many datagrams are present in
+an area of the Internet. Congestion may occur if the number of datagrams sent by source
+computers is beyond the capacity of the network or routers.
+4. Quality of Service
+As the Internet has allowed new applications such as multimedia communication (in
+particular real-time communication of audio and video), the quality of service (QoS) of
+the communication has become more and more important. The Internet has thrived by
+providing better quality of service to support these applications.
+5. Security
+PACKET SWITCHING
+When the Internet was first designed, the network layer provided a connectionless service. Each
+packet is treated independently, with no relationship to other packets. The network layer’s role is
+to deliver packets from the source to the destination, and packets may take different paths to get
+there.
+Computer Networks (BCS502)
+Department of CSE, CEC 3
+At the network layer, routers act like switches, connecting an input port to one or more output
+ports, similar to how an electrical switch works. In data communication, there are two main
+switching types: circuit switching and packet switching. Circuit switching is mostly used at the
+physical layer, but at the network layer, only packet switching is used because data is sent as
+packets.
+When a message is sent from one device to another, it is divided into packets. The source sends
+these packets one by one, and the destination waits for all packets to arrive before reconstructing
+the message. To send the packets, the network uses two routing methods: the datagram
+approach and the virtual circuit approach.
+.
+Datagram Approach: Connectionless Service
+➔ When the network layer provides a connectionless service, each packet traveling in the
+Internet is an independent entity; there is no relationship between packets belonging to
+the same message.
+➔ The switches in this type of network are called routers.
+➔ A packet belonging to a message may be followed by a packet belonging to the same
+message or to a different message.
+➔ A packet may be followed by a packet coming from the same or from a different source.
+➔ Each packet is routed based on the information contained in its header: source and
+destination addresses. The destination address defines where it should go; the source
+address defines where it comes from. T
+➔ he router in this case routes the packet based only on the destination address. The source
+address may be used to send an error message to the source if the packet is discarded.
+➔ Figure shows the forwarding process in a router in this case. We have used symbolic
+addresses such as A and B.
+Computer Networks (BCS502)
+Department of CSE, CEC 4
+Virtual-Circuit Approach: Connection-Oriented Service
+➔ In a connection-oriented service (also called virtual-circuit approach), there is a relation-
+ship between all packets belonging to a message.
+➔ Before all datagrams in a message can be sent, a virtual connection should be set up to
+define the path for the datagrams.
+➔ After connection setup, the datagrams can all follow the same path.
+➔ In this type of service, not only must the packet contain the source and destination
+addresses, it must also contain a flow label, a virtual circuit identifier that defines the
+virtual path the packet should follow.
+Each packet is forwarded based on a label in the packet. In a connection-oriented design, we
+assume the packet has a label when it reaches the router. The router uses this label, also called a
+virtual circuit identifier, to decide where to send the packet next.
+Computer Networks (BCS502)
+Department of CSE, CEC 5
+To create a connection-oriented service, a three-phase process is used: setup, data transfer, and
+teardown.
+Setup Phase
+In the setup phase, a router creates an entry for a virtual circuit. For example, suppose source A
+needs to create a virtual circuit to destination B. Two auxiliary packets need to be exchanged
+between the sender and the receiver: the request packet and the acknowledgment packet.
+Request packet
+A request packet is sent from the source to the destination. This auxiliary packet carries the
+source and destination addresses.
+1. Source A sends a request packet to router R1.
+2. Router R1 receives the request packet. It knows that a packet going from A to B goes out
+through port 3. How the router has obtained this information is a point covered later. For
+the moment, assume that it knows the output port. The router creates an entry in its table
+for this virtual circuit, but it is only able to fill three of the four columns. The router
+assigns the incoming port (1) and chooses an avail- able incoming label (14) and the
+Computer Networks (BCS502)
+Department of CSE, CEC 6
+outgoing port (3). It does not yet know the outgo- ing label, which will be found during
+the acknowledgment step. The router then forwards the packet through port 3 to router
+R3.
+3. Router R3 receives the setup request packet. The same events happen here as at router
+R1; three columns of the table are completed: in this case, incoming port (1), incoming
+label (66), and outgoing port (3).
+4. Router R4 receives the setup request packet. Again, three columns are completed:
+incoming port (1), incoming label (22), and outgoing port (4).
+5. Destination B receives the setup packet, and if it is ready to receive packets from A, it
+assigns a label to the incoming packets that come from A, in this case 77. This label lets
+the destination know that the packets come from A, and not from other sources.
+Acknowledgment Packet
+A special packet, called the acknowledgment packet, completes the entries in the switching
+tables.
+1. The destination sends an acknowledgment to router R4. The acknowledgment carries the
+global source and destination addresses so the router knows which entry in the table is to
+be completed. The packet also carries label 77, chosen by the destination as the incoming
+label for packets from A. Router R4 uses this label to complete the outgoing label column
+for this entry. Note that 77 is the incoming label for destination B, but the outgoing label
+for router R4.
+2. Router R4 sends an acknowledgment to router R3 that contains its incoming label in the
+table, chosen in the setup phase. Router R3 uses this as the outgoing label in the table.
+3. Router R3 sends an acknowledgment to router R1 that contains its incoming label in the
+table, chosen in the setup phase. Router R1 uses this as the outgoing label in the table.
+Computer Networks (BCS502)
+Department of CSE, CEC 7
+4. Finally, router R1 sends an acknowledgment to source A that contains its incoming label
+in the table, chosen in the setup phase.
+5. The source uses this as the outgoing label for the data packets to be sent to destination B.
+Data-Transfer Phase
+The second phase is called the data-transfer phase. After all routers have created their forwarding
+table for a specific virtual circuit, then the network-layer packets belonging to one message can
+be sent one after another.
+Teardown Phase
+In the teardown phase, source A, after sending all packets to B, sends a special packet called a
+teardown packet. Destination B responds with a confirmation packet. All routers delete the
+corresponding entries from their tables.
+IPV4 ADDRESSES
+The identifier used in the IP layer of the TCP/IP protocol suite to identify the connection of each
+device to the Internet is called the Internet address or IP address. An IPv4 address is a 32-bit
+address that uniquely and universally defines the connection of a host or a router to the Internet.
+The IP address is the address of the connection, not the host or the router, because if the device is
+moved to another network, the IP address may be changed.
+IPv4 addresses are unique in the sense that each address defines one, and only one, connection to
+the Internet. If a device has two connections to the Internet, via two networks, it has two IPv4
+addresses. IPv4 addresses are universal in the sense that the addressing system must be accepted
+by any host that wants to be connected to the Internet.
+Address Space
+A protocol like IPv4 that defines addresses has an address space. An address space is the total
+number of addresses used by the protocol. If a protocol uses b bits to define an address, the
+address space is 2b because each bit can have two different values (0 or 1).
+IPv4 uses 32-bit addresses, which means that the address space is 232 or 4,294,967,296 (more
+than four billion). If there were no restrictions, more than 4 billion devices could be connected to
+the Internet.
+Notation
+There are three common notations to show an IPv4 address: binary notation (base 2), dotted-
+decimal notation (base 256), and hexadecimal notation (base 16). In binary notation, an IPv4
+address is displayed as 32 bits.
+To make the address more readable, one or more spaces are usually inserted between each octet
+(8 bits). Each octet is often referred to as a byte. To make the IPv4 address more compact and
+easier to read, it is usually written in decimal form with a decimal point (dot) separating the
+bytes. This format is referred to as dotted-decimal notation. Note that because each byte (octet) is
+only 8 bits, each number in the dotted-decimal notation is between 0 and 255. We sometimes see
+Computer Networks (BCS502)
+Department of CSE, CEC 8
+an IPv4 address in hexadecimal notation. Each hexadecimal digit is equivalent to four bits. This
+means that a 32-bit address has 8 hexadecimal digits. This notation is often used in network
+programming.
+Hierarchy in Addressing
+In any communication network that involves delivery, such as a telephone network or a postal
+network, the addressing system is hierarchical. In a postal network, the postal address (mailing
+address) includes the country, state, city, street, house number, and the name of the mail
+recipient. Similarly, a telephone number is divided into the country code, area code, local
+exchange, and the connection.
+A 32-bit IPv4 address is also hierarchical, but divided only into two parts. The first part of the
+address, called the prefix, defines the network; the second part of the address, called the suffix,
+defines the node (connection of a device to the Internet). Figure shows the prefix and suffix of a
+32-bit IPv4 address. The prefix length is n bits and the suffix length is (32 − n) bits.
+A prefix can be fixed length or variable length. The network identifier in the IPv4 was first
+designed as a fixed-length prefix. This scheme, which is now obsolete, is referred to as classful
+addressing. The new scheme, which is referred to as classless addressing, uses a variable-length
+network prefix. First, we briefly discuss classful addressing; then we concentrate on classless
+addressing.
+Computer Networks (BCS502)
+Department of CSE, CEC 9
+Classful Addressing
+➔ When the Internet started, an IPv4 address was designed with a fixed-length prefix, but to
+accommodate both small and large networks, three fixed-length prefixes were designed
+instead of one (n = 8, n = 16, and n = 24). The whole address space was divided into five
+classes (class A, B, C, D, and E). This scheme is referred to as classful addressing.
+➔ In class A, the network length is 8 bits, but since the first bit, which is 0, defines the class,
+we can have only seven bits as the network identifier. This means there are only 27 = 128
+networks in the world that can have a class A address.
+➔ In class B, the network length is 16 bits, but since the first two bits, which are (10)2,
+define the class, we can have only 14 bits as the network identifier. This means there are
+only 214 = 16,384 networks in the world that can have a class B address.
+➔ All addresses that start with (110)2 belong to class C. In class C, the network length is 24
+bits, but since three bits define the class, we can have only 21 bits as the network
+identifier. This means there are 221 = 2,097,152 networks in the world that can have a
+class C address.
+Class D is not divided into prefix and suffix. It is used for multicast addresses. All addresses that
+start with 1111 in binary belong to class E. As in Class D, Class E is not divided into prefix and
+suffix and is used as reserve.
+Address Depletion
+Classful addressing became obsolete due to address depletion. The inefficient distribution of
+addresses led to a rapid shortage. For example, Class A, which could only be assigned to 128
+organizations, provided more addresses (16.7 million per network) than most needed, resulting in
+wasted space. Class B, for midsize organizations, also had many unused addresses. Class C's
+flaw was offering too few addresses (256 per network), making it impractical for many
+companies. Class E was rarely used, leading to further waste.
+Computer Networks (BCS502)
+Department of CSE, CEC 10
+Subnetting and Supernetting
+Two strategies were proposed to address depletion: subnetting and supernetting. Subnetting
+divides large blocks (Class A or B) into smaller subnets with longer prefixes, but it failed
+because large organizations didn't want to share unused addresses. Supernetting combined
+multiple Class C blocks to create larger blocks for organizations needing more than 256
+addresses, but this made packet routing more complex and also proved ineffective.
+Advantage of Classful Addressing
+Although classful addressing had several problems and became obsolete, it had one advantage:
+Given an address, we can easily find the class of the address and, since the prefix length for each
+class is fixed, we can find the prefix length immediately.
+Classless Addressing
+Subnetting and supernetting didn't fully solve address depletion. As the Internet grew, it became
+clear that a larger address space was needed, leading to the development of IPv6 as a long-term
+solution. However, a short-term fix was classless addressing, which kept IPv4 but removed
+class boundaries to distribute addresses more fairly.
+ISPs played a role in this change, providing Internet access by subdividing large address ranges
+and assigning smaller blocks (1, 2, 4, etc.) to customers. Classless addressing, introduced in
+1996, allows for variable-length blocks of addresses (e.g., 1, 2, 4, or 128). The prefix of the
+address identifies the network, while the suffix identifies the device. The number of addresses in
+each block must be a power of 2, and the blocks are non-overlapping.
+In classless addressing, the prefix length is variable, ranging from 0 to 32. A shorter prefix
+indicates a larger network, while a longer prefix means a smaller network. Classless addressing
+can be applied to classful addressing by treating Class A as having a prefix of 8, Class B with a
+prefix of 16, and so on.
+Prefix Length and Slash Notation (CIDR)
+In classless addressing, the prefix length (n) is added to the address, separated by a slash, known
+as slash notation or CIDR (Classless Inter-Domain Routing). For example, in 167.199.170.82/27,
+"27" is the prefix length. This notation is necessary since the address alone does not define the
+block.
+To extract information from a classless address:
+Number of addresses = 2^(32 - n)
+First address: Keep the first n bits, set the rest to 0.
+Last address: Keep the first n bits, set the rest to 1.
+For 167.199.170.82/27, there are 32 addresses in the block.
+Computer Networks (BCS502)
+Department of CSE, CEC 11
+Extracting Information from an Address
+Given any address in the block, we normally like to know three pieces of information
+about the block to which the address belongs: the number of addresses, the first address
+in the block, and the last address. Since the value of prefix length, n, is given, we can
+easily find these three pieces of information, as shown in Figure 18.21.
+1. The number of addresses in the block is found as N = 232−n .
+2. To find the first address, we keep the n leftmost bits and set the (32 − n) rightmost bits
+all to 0s.
+3. To find the last address, we keep the n leftmost bits and set the (32 − n) rightmost bits all
+to 1s.
+Example 1
+A classless address is given as 167.199.170.82/27. We can find the above three pieces of
+information as follows. The number of addresses in the network is 232 − n = 25 = 32 addresses.
+Address Mask
+Another way to find the first and last addresses in the block is to use the address mask. The
+address mask is a 32-bit number in which the n leftmost bits are set to 1s and the rest of the bits
+(32 − n) are set to 0s. A computer can easily find the address mask because it is the complement
+of (232 − n − 1). The reason for defining a mask in this way is that it can be used by a computer
+program to extract the information in a block, using the three bit-wise operations NOT, AND,
+and OR.
+1. The number of addresses in the block N = NOT (mask) + 1.
+Computer Networks (BCS502)
+Department of CSE, CEC 12
+2. The first address in the block = (Any address in the block) AND (mask).
+3. The last address in the block = (Any address in the block) OR [(NOT (mask)].
+Example 2
+We repeat Example 1 using the mask. The mask in dotted-decimal notation is 256.256.256.224.
+The AND, OR, and NOT operations can be applied to individual bytes using calculators and
+applets at the book website.
+Example 3
+In classless addressing, an address cannot per se define the block the address belongs to. For
+example, the address 230.8.24.56 can belong to many blocks. Some of them are shown below
+with the value of the prefix associated with that block.
+Network Address
+The above examples show that, given any address, we can find all information about the block.
+The first address, the network address, is particularly important because it is used in routing a
+packet to its destination network. For the moment, let us assume that an internet is made of m
+networks and a router with m interfaces. When a packet arrives at the router from any source
+host, the router needs to know to which network the packet should be sent: from which interface
+the packet should be sent out. When the packet arrives at the network, it reaches its destination
+host using another strategy that we discuss later. Figure shows the idea.
+Computer Networks (BCS502)
+Department of CSE, CEC 13
+After the network address has been found, the router consults its forwarding table to find the
+corresponding interface from which the packet should be sent out. The network address is
+actually the identifier of the network; each network is identified by its network address.
+Block Allocation
+Block allocation is managed by the Internet Corporation for Assigned Names and Numbers
+(ICANN), which assigns large blocks of addresses to Internet Service Providers (ISPs) rather
+than individual users. For CIDR (Classless Inter-Domain Routing) to function correctly, two key
+restrictions are applied to the allocated block:
+1. The number of requested addresses, N, needs to be a power of 2. The reason is that N =
+232 − n or n = 32 − log2N. If N is not a power of 2, we cannot have an integer value for
+n.
+2. The requested block must be allocated where enough contiguous addresses are available.
+The first address in the block must be divisible by the total number of addresses. This
+ensures the first address is the prefix followed by (32 − n) zeros, making it divisible by
+the block size.
+first address = (prefix in decimal) × 232 − n = (prefix in decimal) × N.
+Example
+An ISP has requested a block of 1000 addresses. Since 1000 is not a power of 2, 1024 addresses
+are granted. The prefix length is calculated as n = 32 − log21024 = 22. An available block,
+18.14.12.0/22, is granted to the ISP. It can be seen that the first address in decimal is
+302,910,464, which is divisible by 1024.
+Subnetting
+More levels of hierarchy can be created using subnetting. An organization (or an ISP) that is
+granted a range of addresses may divide the range into several subranges and assign each
+subrange to a subnetwork (or subnet). Note that nothing stops the organization from creating
+more levels. A subnetwork can be divided into several sub-subnetworks. A sub-subnetwork can
+be divided into several sub-sub-subnetworks, and so on.
+Designing Subnets
+The subnetworks in a network should be carefully designed to enable the routing of pack
+ets. We assume the total number of addresses granted to the organization is N, the prefix
+length is n, the assigned number of addresses to each subnetwork is Nsub, and the prefix
+length for each subnetwork is nsub. Then the following steps need to be carefully followed
+to guarantee the proper operation of the subnetworks.
+1. The number of addresses in each subnetwork should be a power of 2.
+2. The prefix length for each subnetwork should be found using the following formula: first
+address = (prefix in decimal) × 232 − n = (prefix in decimal) × N.
+nsub = 32 − log2Nsub
+Computer Networks (BCS502)
+Department of CSE, CEC 14
+3. The starting address in each subnetwork should be divisible by the number of addresses
+in that subnetwork. This can be achieved if we first assign addresses to larger
+subnetworks.
+Finding Information about Each Subnetwork
+After designing the subnetworks, the information about each subnetwork, such as first and last
+address, can be found using the process we described to find the information about each network
+in the Internet.
+Computer Networks (BCS502)
+Department of CSE, CEC 15
+Address Aggregation
+One of the advantages of the CIDR strategy is address aggregation (sometimes called address
+summarization or route summarization). When blocks of addresses are combined to create a
+larger block, routing can be done based on the prefix of the larger block. ICANN assigns a large
+block of addresses to an ISP. Each ISP in turn divides its assigned block into smaller subblocks
+and grants the subblocks to its customers.
+Example
+Figure 18.24 shows how four small blocks of addresses are assigned to four organizations by an
+. The ISP combines these four blocks into one single block and advertises the larger block to
+the rest of the world. Any packet destined for this larger block should be sent to this ISP. It is the
+responsibility of the ISP to forward the packet to the appropriate organization. This is similar to
+routing we ISPcan find in a postal network. All packages coming from outside a country are sent
+first to the capital and then distributed to the corresponding destination.
+Special Addresses
+1. This-host Address (0.0.0.0/32): Used when a host doesn’t know its own address.
+2. Limited-broadcast Address (255.255.255.255/32): Used to send a datagram to all
+devices within a network. Routers block this outside the network.
+3. Loopback Address (127.0.0.0/8): Used for testing software on the same host; packets
+never leave the host.
+4. Private Addresses: Reserved for internal use (e.g., 10.0.0.0/8, 172.16.0.0/12,
+192.168.0.0/16, 169.254.0.0/16); used with NAT.
+5ps.Computer Networks (BCS502)
+Department of CSE, CEC 1
+Module 3
+Network Layer
+Introduction to network layer
+The network layer in the TCP/IP protocol suite is responsible for the host-to-host delivery of
+datagrams. It provides services to the transport layer and receives services from the data-link
+layer.
+The following are the services provided by the network layer
+1. Packetizing
+The first duty of the network layer is definitely packetizing: encapsulating the
+payload(data received from upper layer) in a network-layer packet at the source and
+decapsulating the payload from the network-layer packet at the destination.
+2. Routing
+The network layer is responsible for routing the packet from its source to the destination.
+There will be more than one route from the source to the destination. The network layer
+is responsible for finding the best one among these possible routes.
+3. Forwarding
+Forwarding can be defined as the action applied by each router when a packet arrives at
+one of its interfaces. The decision-making table a router normally uses for applying this
+action is sometimes called the forwarding table and sometimes the routing table.
+Computer Networks (BCS502)
+Department of CSE, CEC 2
+Other Services
+1. Error Control
+2. Flow Control
+3. Congestion Control
+Congestion in the network layer is a situation in which too many datagrams are present in
+an area of the Internet. Congestion may occur if the number of datagrams sent by source
+computers is beyond the capacity of the network or routers.
+4. Quality of Service
+As the Internet has allowed new applications such as multimedia communication (in
+particular real-time communication of audio and video), the quality of service (QoS) of
+the communication has become more and more important. The Internet has thrived by
+providing better quality of service to support these applications.
+5. Security
+PACKET SWITCHING
+When the Internet was first designed, the network layer provided a connectionless service. Each
+packet is treated independently, with no relationship to other packets. The network layer’s role is
+to deliver packets from the source to the destination, and packets may take different paths to get
+there.
+Computer Networks (BCS502)
+Department of CSE, CEC 3
+At the network layer, routers act like switches, connecting an input port to one or more output
+ports, similar to how an electrical switch works. In data communication, there are two main
+switching types: circuit switching and packet switching. Circuit switching is mostly used at the
+physical layer, but at the network layer, only packet switching is used because data is sent as
+packets.
+When a message is sent from one device to another, it is divided into packets. The source sends
+these packets one by one, and the destination waits for all packets to arrive before reconstructing
+the message. To send the packets, the network uses two routing methods: the datagram
+approach and the virtual circuit approach.
+.
+Datagram Approach: Connectionless Service
+➔ When the network layer provides a connectionless service, each packet traveling in the
+Internet is an independent entity; there is no relationship between packets belonging to
+the same message.
+➔ The switches in this type of network are called routers.
+➔ A packet belonging to a message may be followed by a packet belonging to the same
+message or to a different message.
+➔ A packet may be followed by a packet coming from the same or from a different source.
+➔ Each packet is routed based on the information contained in its header: source and
+destination addresses. The destination address defines where it should go; the source
+address defines where it comes from. T
+➔ he router in this case routes the packet based only on the destination address. The source
+address may be used to send an error message to the source if the packet is discarded.
+➔ Figure shows the forwarding process in a router in this case. We have used symbolic
+addresses such as A and B.
+Computer Networks (BCS502)
+Department of CSE, CEC 4
+Virtual-Circuit Approach: Connection-Oriented Service
+➔ In a connection-oriented service (also called virtual-circuit approach), there is a relation-
+ship between all packets belonging to a message.
+➔ Before all datagrams in a message can be sent, a virtual connection should be set up to
+define the path for the datagrams.
+➔ After connection setup, the datagrams can all follow the same path.
+➔ In this type of service, not only must the packet contain the source and destination
+addresses, it must also contain a flow label, a virtual circuit identifier that defines the
+virtual path the packet should follow.
+Each packet is forwarded based on a label in the packet. In a connection-oriented design, we
+assume the packet has a label when it reaches the router. The router uses this label, also called a
+virtual circuit identifier, to decide where to send the packet next.
+Computer Networks (BCS502)
+Department of CSE, CEC 5
+To create a connection-oriented service, a three-phase process is used: setup, data transfer, and
+teardown.
+Setup Phase
+In the setup phase, a router creates an entry for a virtual circuit. For example, suppose source A
+needs to create a virtual circuit to destination B. Two auxiliary packets need to be exchanged
+between the sender and the receiver: the request packet and the acknowledgment packet.
+Request packet
+A request packet is sent from the source to the destination. This auxiliary packet carries the
+source and destination addresses.
+1. Source A sends a request packet to router R1.
+2. Router R1 receives the request packet. It knows that a packet going from A to B goes out
+through port 3. How the router has obtained this information is a point covered later. For
+the moment, assume that it knows the output port. The router creates an entry in its table
+for this virtual circuit, but it is only able to fill three of the four columns. The router
+assigns the incoming port (1) and chooses an avail- able incoming label (14) and the
+Computer Networks (BCS502)
+Department of CSE, CEC 6
+outgoing port (3). It does not yet know the outgo- ing label, which will be found during
+the acknowledgment step. The router then forwards the packet through port 3 to router
+R3.
+3. Router R3 receives the setup request packet. The same events happen here as at router
+R1; three columns of the table are completed: in this case, incoming port (1), incoming
+label (66), and outgoing port (3).
+4. Router R4 receives the setup request packet. Again, three columns are completed:
+incoming port (1), incoming label (22), and outgoing port (4).
+5. Destination B receives the setup packet, and if it is ready to receive packets from A, it
+assigns a label to the incoming packets that come from A, in this case 77. This label lets
+the destination know that the packets come from A, and not from other sources.
+Acknowledgment Packet
+A special packet, called the acknowledgment packet, completes the entries in the switching
+tables.
+1. The destination sends an acknowledgment to router R4. The acknowledgment carries the
+global source and destination addresses so the router knows which entry in the table is to
+be completed. The packet also carries label 77, chosen by the destination as the incoming
+label for packets from A. Router R4 uses this label to complete the outgoing label column
+for this entry. Note that 77 is the incoming label for destination B, but the outgoing label
+for router R4.
+2. Router R4 sends an acknowledgment to router R3 that contains its incoming label in the
+table, chosen in the setup phase. Router R3 uses this as the outgoing label in the table.
+3. Router R3 sends an acknowledgment to router R1 that contains its incoming label in the
+table, chosen in the setup phase. Router R1 uses this as the outgoing label in the table.
+Computer Networks (BCS502)
+Department of CSE, CEC 7
+4. Finally, router R1 sends an acknowledgment to source A that contains its incoming label
+in the table, chosen in the setup phase.
+5. The source uses this as the outgoing label for the data packets to be sent to destination B.
+Data-Transfer Phase
+The second phase is called the data-transfer phase. After all routers have created their forwarding
+table for a specific virtual circuit, then the network-layer packets belonging to one message can
+be sent one after another.
+Teardown Phase
+In the teardown phase, source A, after sending all packets to B, sends a special packet called a
+teardown packet. Destination B responds with a confirmation packet. All routers delete the
+corresponding entries from their tables.
+IPV4 ADDRESSES
+The identifier used in the IP layer of the TCP/IP protocol suite to identify the connection of each
+device to the Internet is called the Internet address or IP address. An IPv4 address is a 32-bit
+address that uniquely and universally defines the connection of a host or a router to the Internet.
+The IP address is the address of the connection, not the host or the router, because if the device is
+moved to another network, the IP address may be changed.
+IPv4 addresses are unique in the sense that each address defines one, and only one, connection to
+the Internet. If a device has two connections to the Internet, via two networks, it has two IPv4
+addresses. IPv4 addresses are universal in the sense that the addressing system must be accepted
+by any host that wants to be connected to the Internet.
+Address Space
+A protocol like IPv4 that defines addresses has an address space. An address space is the total
+number of addresses used by the protocol. If a protocol uses b bits to define an address, the
+address space is 2b because each bit can have two different values (0 or 1).
+IPv4 uses 32-bit addresses, which means that the address space is 232 or 4,294,967,296 (more
+than four billion). If there were no restrictions, more than 4 billion devices could be connected to
+the Internet.
+Notation
+There are three common notations to show an IPv4 address: binary notation (base 2), dotted-
+decimal notation (base 256), and hexadecimal notation (base 16). In binary notation, an IPv4
+address is displayed as 32 bits.
+To make the address more readable, one or more spaces are usually inserted between each octet
+(8 bits). Each octet is often referred to as a byte. To make the IPv4 address more compact and
+easier to read, it is usually written in decimal form with a decimal point (dot) separating the
+bytes. This format is referred to as dotted-decimal notation. Note that because each byte (octet) is
+only 8 bits, each number in the dotted-decimal notation is between 0 and 255. We sometimes see
+Computer Networks (BCS502)
+Department of CSE, CEC 8
+an IPv4 address in hexadecimal notation. Each hexadecimal digit is equivalent to four bits. This
+means that a 32-bit address has 8 hexadecimal digits. This notation is often used in network
+programming.
+Hierarchy in Addressing
+In any communication network that involves delivery, such as a telephone network or a postal
+network, the addressing system is hierarchical. In a postal network, the postal address (mailing
+address) includes the country, state, city, street, house number, and the name of the mail
+recipient. Similarly, a telephone number is divided into the country code, area code, local
+exchange, and the connection.
+A 32-bit IPv4 address is also hierarchical, but divided only into two parts. The first part of the
+address, called the prefix, defines the network; the second part of the address, called the suffix,
+defines the node (connection of a device to the Internet). Figure shows the prefix and suffix of a
+32-bit IPv4 address. The prefix length is n bits and the suffix length is (32 − n) bits.
+A prefix can be fixed length or variable length. The network identifier in the IPv4 was first
+designed as a fixed-length prefix. This scheme, which is now obsolete, is referred to as classful
+addressing. The new scheme, which is referred to as classless addressing, uses a variable-length
+network prefix. First, we briefly discuss classful addressing; then we concentrate on classless
+addressing.
+Computer Networks (BCS502)
+Department of CSE, CEC 9
+Classful Addressing
+➔ When the Internet started, an IPv4 address was designed with a fixed-length prefix, but to
+accommodate both small and large networks, three fixed-length prefixes were designed
+instead of one (n = 8, n = 16, and n = 24). The whole address space was divided into five
+classes (class A, B, C, D, and E). This scheme is referred to as classful addressing.
+➔ In class A, the network length is 8 bits, but since the first bit, which is 0, defines the class,
+we can have only seven bits as the network identifier. This means there are only 27 = 128
+networks in the world that can have a class A address.
+➔ In class B, the network length is 16 bits, but since the first two bits, which are (10)2,
+define the class, we can have only 14 bits as the network identifier. This means there are
+only 214 = 16,384 networks in the world that can have a class B address.
+➔ All addresses that start with (110)2 belong to class C. In class C, the network length is 24
+bits, but since three bits define the class, we can have only 21 bits as the network
+identifier. This means there are 221 = 2,097,152 networks in the world that can have a
+class C address.
+Class D is not divided into prefix and suffix. It is used for multicast addresses. All addresses that
+start with 1111 in binary belong to class E. As in Class D, Class E is not divided into prefix and
+suffix and is used as reserve.
+Address Depletion
+Classful addressing became obsolete due to address depletion. The inefficient distribution of
+addresses led to a rapid shortage. For example, Class A, which could only be assigned to 128
+organizations, provided more addresses (16.7 million per network) than most needed, resulting in
+wasted space. Class B, for midsize organizations, also had many unused addresses. Class C's
+flaw was offering too few addresses (256 per network), making it impractical for many
+companies. Class E was rarely used, leading to further waste.
+Computer Networks (BCS502)
+Department of CSE, CEC 10
+Subnetting and Supernetting
+Two strategies were proposed to address depletion: subnetting and supernetting. Subnetting
+divides large blocks (Class A or B) into smaller subnets with longer prefixes, but it failed
+because large organizations didn't want to share unused addresses. Supernetting combined
+multiple Class C blocks to create larger blocks for organizations needing more than 256
+addresses, but this made packet routing more complex and also proved ineffective.
+Advantage of Classful Addressing
+Although classful addressing had several problems and became obsolete, it had one advantage:
+Given an address, we can easily find the class of the address and, since the prefix length for each
+class is fixed, we can find the prefix length immediately.
+Classless Addressing
+Subnetting and supernetting didn't fully solve address depletion. As the Internet grew, it became
+clear that a larger address space was needed, leading to the development of IPv6 as a long-term
+solution. However, a short-term fix was classless addressing, which kept IPv4 but removed
+class boundaries to distribute addresses more fairly.
+ISPs played a role in this change, providing Internet access by subdividing large address ranges
+and assigning smaller blocks (1, 2, 4, etc.) to customers. Classless addressing, introduced in
+1996, allows for variable-length blocks of addresses (e.g., 1, 2, 4, or 128). The prefix of the
+address identifies the network, while the suffix identifies the device. The number of addresses in
+each block must be a power of 2, and the blocks are non-overlapping.
+In classless addressing, the prefix length is variable, ranging from 0 to 32. A shorter prefix
+indicates a larger network, while a longer prefix means a smaller network. Classless addressing
+can be applied to classful addressing by treating Class A as having a prefix of 8, Class B with a
+prefix of 16, and so on.
+Prefix Length and Slash Notation (CIDR)
+In classless addressing, the prefix length (n) is added to the address, separated by a slash, known
+as slash notation or CIDR (Classless Inter-Domain Routing). For example, in 167.199.170.82/27,
+"27" is the prefix length. This notation is necessary since the address alone does not define the
+block.
+To extract information from a classless address:
+Number of addresses = 2^(32 - n)
+First address: Keep the first n bits, set the rest to 0.
+Last address: Keep the first n bits, set the rest to 1.
+For 167.199.170.82/27, there are 32 addresses in the block.
+Computer Networks (BCS502)
+Department of CSE, CEC 11
+Extracting Information from an Address
+Given any address in the block, we normally like to know three pieces of information
+about the block to which the address belongs: the number of addresses, the first address
+in the block, and the last address. Since the value of prefix length, n, is given, we can
+easily find these three pieces of information, as shown in Figure 18.21.
+1. The number of addresses in the block is found as N = 232−n .
+2. To find the first address, we keep the n leftmost bits and set the (32 − n) rightmost bits
+all to 0s.
+3. To find the last address, we keep the n leftmost bits and set the (32 − n) rightmost bits all
+to 1s.
+Example 1
+A classless address is given as 167.199.170.82/27. We can find the above three pieces of
+information as follows. The number of addresses in the network is 232 − n = 25 = 32 addresses.
+Address Mask
+Another way to find the first and last addresses in the block is to use the address mask. The
+address mask is a 32-bit number in which the n leftmost bits are set to 1s and the rest of the bits
+(32 − n) are set to 0s. A computer can easily find the address mask because it is the complement
+of (232 − n − 1). The reason for defining a mask in this way is that it can be used by a computer
+program to extract the information in a block, using the three bit-wise operations NOT, AND,
+and OR.
+1. The number of addresses in the block N = NOT (mask) + 1.
+Computer Networks (BCS502)
+Department of CSE, CEC 12
+2. The first address in the block = (Any address in the block) AND (mask).
+3. The last address in the block = (Any address in the block) OR [(NOT (mask)].
+Example 2
+We repeat Example 1 using the mask. The mask in dotted-decimal notation is 256.256.256.224.
+The AND, OR, and NOT operations can be applied to individual bytes using calculators and
+applets at the book website.
+Example 3
+In classless addressing, an address cannot per se define the block the address belongs to. For
+example, the address 230.8.24.56 can belong to many blocks. Some of them are shown below
+with the value of the prefix associated with that block.
+Network Address
+The above examples show that, given any address, we can find all information about the block.
+The first address, the network address, is particularly important because it is used in routing a
+packet to its destination network. For the moment, let us assume that an internet is made of m
+networks and a router with m interfaces. When a packet arrives at the router from any source
+host, the router needs to know to which network the packet should be sent: from which interface
+the packet should be sent out. When the packet arrives at the network, it reaches its destination
+host using another strategy that we discuss later. Figure shows the idea.
+Computer Networks (BCS502)
+Department of CSE, CEC 13
+After the network address has been found, the router consults its forwarding table to find the
+corresponding interface from which the packet should be sent out. The network address is
+actually the identifier of the network; each network is identified by its network address.
+Block Allocation
+Block allocation is managed by the Internet Corporation for Assigned Names and Numbers
+(ICANN), which assigns large blocks of addresses to Internet Service Providers (ISPs) rather
+than individual users. For CIDR (Classless Inter-Domain Routing) to function correctly, two key
+restrictions are applied to the allocated block:
+1. The number of requested addresses, N, needs to be a power of 2. The reason is that N =
+232 − n or n = 32 − log2N. If N is not a power of 2, we cannot have an integer value for
+n.
+2. The requested block must be allocated where enough contiguous addresses are available.
+The first address in the block must be divisible by the total number of addresses. This
+ensures the first address is the prefix followed by (32 − n) zeros, making it divisible by
+the block size.
+first address = (prefix in decimal) × 232 − n = (prefix in decimal) × N.
+Example
+An ISP has requested a block of 1000 addresses. Since 1000 is not a power of 2, 1024 addresses
+are granted. The prefix length is calculated as n = 32 − log21024 = 22. An available block,
+18.14.12.0/22, is granted to the ISP. It can be seen that the first address in decimal is
+302,910,464, which is divisible by 1024.
+Subnetting
+More levels of hierarchy can be created using subnetting. An organization (or an ISP) that is
+granted a range of addresses may divide the range into several subranges and assign each
+subrange to a subnetwork (or subnet). Note that nothing stops the organization from creating
+more levels. A subnetwork can be divided into several sub-subnetworks. A sub-subnetwork can
+be divided into several sub-sub-subnetworks, and so on.
+Designing Subnets
+The subnetworks in a network should be carefully designed to enable the routing of pack
+ets. We assume the total number of addresses granted to the organization is N, the prefix
+length is n, the assigned number of addresses to each subnetwork is Nsub, and the prefix
+length for each subnetwork is nsub. Then the following steps need to be carefully followed
+to guarantee the proper operation of the subnetworks.
+1. The number of addresses in each subnetwork should be a power of 2.
+2. The prefix length for each subnetwork should be found using the following formula: first
+address = (prefix in decimal) × 232 − n = (prefix in decimal) × N.
+nsub = 32 − log2Nsub
+Computer Networks (BCS502)
+Department of CSE, CEC 14
+3. The starting address in each subnetwork should be divisible by the number of addresses
+in that subnetwork. This can be achieved if we first assign addresses to larger
+subnetworks.
+Finding Information about Each Subnetwork
+After designing the subnetworks, the information about each subnetwork, such as first and last
+address, can be found using the process we described to find the information about each network
+in the Internet.
+Computer Networks (BCS502)
+Department of CSE, CEC 15
+Address Aggregation
+One of the advantages of the CIDR strategy is address aggregation (sometimes called address
+summarization or route summarization). When blocks of addresses are combined to create a
+larger block, routing can be done based on the prefix of the larger block. ICANN assigns a large
+block of addresses to an ISP. Each ISP in turn divides its assigned block into smaller subblocks
+and grants the subblocks to its customers.
+Example
+Figure 18.24 shows how four small blocks of addresses are assigned to four organizations by an
+. The ISP combines these four blocks into one single block and advertises the larger block to
+the rest of the world. Any packet destined for this larger block should be sent to this ISP. It is the
+responsibility of the ISP to forward the packet to the appropriate organization. This is similar to
+routing we ISPcan find in a postal network. All packages coming from outside a country are sent
+first to the capital and then distributed to the corresponding destination.
+Special Addresses
+1. This-host Address (0.0.0.0/32): Used when a host doesn’t know its own address.
+2. Limited-broadcast Address (255.255.255.255/32): Used to send a datagram to all
+devices within a network. Routers block this outside the network.
+3. Loopback Address (127.0.0.0/8): Used for testing software on the same host; packets
+never leave the host.
+4. Private Addresses: Reserved for internal use (e.g., 10.0.0.0/8, 172.16.0.0/12,
+192.168.0.0/16, 169.254.0.0/16); used with NAT.
+5ps.Computer Networks (BCS502)
+Department of CSE, CEC 1
+Module 3
+Network Layer
+Introduction to network layer
+The network layer in the TCP/IP protocol suite is responsible for the host-to-host delivery of
+datagrams. It provides services to the transport layer and receives services from the data-link
+layer.
+The following are the services provided by the network layer
+1. Packetizing
+The first duty of the network layer is definitely packetizing: encapsulating the
+payload(data received from upper layer) in a network-layer packet at the source and
+decapsulating the payload from the network-layer packet at the destination.
+2. Routing
+The network layer is responsible for routing the packet from its source to the destination.
+There will be more than one route from the source to the destination. The network layer
+is responsible for finding the best one among these possible routes.
+3. Forwarding
+Forwarding can be defined as the action applied by each router when a packet arrives at
+one of its interfaces. The decision-making table a router normally uses for applying this
+action is sometimes called the forwarding table and sometimes the routing table.
+Computer Networks (BCS502)
+Department of CSE, CEC 2
+Other Services
+1. Error Control
+2. Flow Control
+3. Congestion Control
+Congestion in the network layer is a situation in which too many datagrams are present in
+an area of the Internet. Congestion may occur if the number of datagrams sent by source
+computers is beyond the capacity of the network or routers.
+4. Quality of Service
+As the Internet has allowed new applications such as multimedia communication (in
+particular real-time communication of audio and video), the quality of service (QoS) of
+the communication has become more and more important. The Internet has thrived by
+providing better quality of service to support these applications.
+5. Security
+PACKET SWITCHING
+When the Internet was first designed, the network layer provided a connectionless service. Each
+packet is treated independently, with no relationship to other packets. The network layer’s role is
+to deliver packets from the source to the destination, and packets may take different paths to get
+there.
+Computer Networks (BCS502)
+Department of CSE, CEC 3
+At the network layer, routers act like switches, connecting an input port to one or more output
+ports, similar to how an electrical switch works. In data communication, there are two main
+switching types: circuit switching and packet switching. Circuit switching is mostly used at the
+physical layer, but at the network layer, only packet switching is used because data is sent as
+packets.
+When a message is sent from one device to another, it is divided into packets. The source sends
+these packets one by one, and the destination waits for all packets to arrive before reconstructing
+the message. To send the packets, the network uses two routing methods: the datagram
+approach and the virtual circuit approach.
+.
+Datagram Approach: Connectionless Service
+➔ When the network layer provides a connectionless service, each packet traveling in the
+Internet is an independent entity; there is no relationship between packets belonging to
+the same message.
+➔ The switches in this type of network are called routers.
+➔ A packet belonging to a message may be followed by a packet belonging to the same
+message or to a different message.
+➔ A packet may be followed by a packet coming from the same or from a different source.
+➔ Each packet is routed based on the information contained in its header: source and
+destination addresses. The destination address defines where it should go; the source
+address defines where it comes from. T
+➔ he router in this case routes the packet based only on the destination address. The source
+address may be used to send an error message to the source if the packet is discarded.
+➔ Figure shows the forwarding process in a router in this case. We have used symbolic
+addresses such as A and B.
+Computer Networks (BCS502)
+Department of CSE, CEC 4
+Virtual-Circuit Approach: Connection-Oriented Service
+➔ In a connection-oriented service (also called virtual-circuit approach), there is a relation-
+ship between all packets belonging to a message.
+➔ Before all datagrams in a message can be sent, a virtual connection should be set up to
+define the path for the datagrams.
+➔ After connection setup, the datagrams can all follow the same path.
+➔ In this type of service, not only must the packet contain the source and destination
+addresses, it must also contain a flow label, a virtual circuit identifier that defines the
+virtual path the packet should follow.
+Each packet is forwarded based on a label in the packet. In a connection-oriented design, we
+assume the packet has a label when it reaches the router. The router uses this label, also called a
+virtual circuit identifier, to decide where to send the packet next.
+Computer Networks (BCS502)
+Department of CSE, CEC 5
+To create a connection-oriented service, a three-phase process is used: setup, data transfer, and
+teardown.
+Setup Phase
+In the setup phase, a router creates an entry for a virtual circuit. For example, suppose source A
+needs to create a virtual circuit to destination B. Two auxiliary packets need to be exchanged
+between the sender and the receiver: the request packet and the acknowledgment packet.
+Request packet
+A request packet is sent from the source to the destination. This auxiliary packet carries the
+source and destination addresses.
+1. Source A sends a request packet to router R1.
+2. Router R1 receives the request packet. It knows that a packet going from A to B goes out
+through port 3. How the router has obtained this information is a point covered later. For
+the moment, assume that it knows the output port. The router creates an entry in its table
+for this virtual circuit, but it is only able to fill three of the four columns. The router
+assigns the incoming port (1) and chooses an avail- able incoming label (14) and the
+Computer Networks (BCS502)
+Department of CSE, CEC 6
+outgoing port (3). It does not yet know the outgo- ing label, which will be found during
+the acknowledgment step. The router then forwards the packet through port 3 to router
+R3.
+3. Router R3 receives the setup request packet. The same events happen here as at router
+R1; three columns of the table are completed: in this case, incoming port (1), incoming
+label (66), and outgoing port (3).
+4. Router R4 receives the setup request packet. Again, three columns are completed:
+incoming port (1), incoming label (22), and outgoing port (4).
+5. Destination B receives the setup packet, and if it is ready to receive packets from A, it
+assigns a label to the incoming packets that come from A, in this case 77. This label lets
+the destination know that the packets come from A, and not from other sources.
+Acknowledgment Packet
+A special packet, called the acknowledgment packet, completes the entries in the switching
+tables.
+1. The destination sends an acknowledgment to router R4. The acknowledgment carries the
+global source and destination addresses so the router knows which entry in the table is to
+be completed. The packet also carries label 77, chosen by the destination as the incoming
+label for packets from A. Router R4 uses this label to complete the outgoing label column
+for this entry. Note that 77 is the incoming label for destination B, but the outgoing label
+for router R4.
+2. Router R4 sends an acknowledgment to router R3 that contains its incoming label in the
+table, chosen in the setup phase. Router R3 uses this as the outgoing label in the table.
+3. Router R3 sends an acknowledgment to router R1 that contains its incoming label in the
+table, chosen in the setup phase. Router R1 uses this as the outgoing label in the table.
+Computer Networks (BCS502)
+Department of CSE, CEC 7
+4. Finally, router R1 sends an acknowledgment to source A that contains its incoming label
+in the table, chosen in the setup phase.
+5. The source uses this as the outgoing label for the data packets to be sent to destination B.
+Data-Transfer Phase
+The second phase is called the data-transfer phase. After all routers have created their forwarding
+table for a specific virtual circuit, then the network-layer packets belonging to one message can
+be sent one after another.
+Teardown Phase
+In the teardown phase, source A, after sending all packets to B, sends a special packet called a
+teardown packet. Destination B responds with a confirmation packet. All routers delete the
+corresponding entries from their tables.
+IPV4 ADDRESSES
+The identifier used in the IP layer of the TCP/IP protocol suite to identify the connection of each
+device to the Internet is called the Internet address or IP address. An IPv4 address is a 32-bit
+address that uniquely and universally defines the connection of a host or a router to the Internet.
+The IP address is the address of the connection, not the host or the router, because if the device is
+moved to another network, the IP address may be changed.
+IPv4 addresses are unique in the sense that each address defines one, and only one, connection to
+the Internet. If a device has two connections to the Internet, via two networks, it has two IPv4
+addresses. IPv4 addresses are universal in the sense that the addressing system must be accepted
+by any host that wants to be connected to the Internet.
+Address Space
+A protocol like IPv4 that defines addresses has an address space. An address space is the total
+number of addresses used by the protocol. If a protocol uses b bits to define an address, the
+address space is 2b because each bit can have two different values (0 or 1).
+IPv4 uses 32-bit addresses, which means that the address space is 232 or 4,294,967,296 (more
+than four billion). If there were no restrictions, more than 4 billion devices could be connected to
+the Internet.
+Notation
+There are three common notations to show an IPv4 address: binary notation (base 2), dotted-
+decimal notation (base 256), and hexadecimal notation (base 16). In binary notation, an IPv4
+address is displayed as 32 bits.
+To make the address more readable, one or more spaces are usually inserted between each octet
+(8 bits). Each octet is often referred to as a byte. To make the IPv4 address more compact and
+easier to read, it is usually written in decimal form with a decimal point (dot) separating the
+bytes. This format is referred to as dotted-decimal notation. Note that because each byte (octet) is
+only 8 bits, each number in the dotted-decimal notation is between 0 and 255. We sometimes see
+Computer Networks (BCS502)
+Department of CSE, CEC 8
+an IPv4 address in hexadecimal notation. Each hexadecimal digit is equivalent to four bits. This
+means that a 32-bit address has 8 hexadecimal digits. This notation is often used in network
+programming.
+Hierarchy in Addressing
+In any communication network that involves delivery, such as a telephone network or a postal
+network, the addressing system is hierarchical. In a postal network, the postal address (mailing
+address) includes the country, state, city, street, house number, and the name of the mail
+recipient. Similarly, a telephone number is divided into the country code, area code, local
+exchange, and the connection.
+A 32-bit IPv4 address is also hierarchical, but divided only into two parts. The first part of the
+address, called the prefix, defines the network; the second part of the address, called the suffix,
+defines the node (connection of a device to the Internet). Figure shows the prefix and suffix of a
+32-bit IPv4 address. The prefix length is n bits and the suffix length is (32 − n) bits.
+A prefix can be fixed length or variable length. The network identifier in the IPv4 was first
+designed as a fixed-length prefix. This scheme, which is now obsolete, is referred to as classful
+addressing. The new scheme, which is referred to as classless addressing, uses a variable-length
+network prefix. First, we briefly discuss classful addressing; then we concentrate on classless
+addressing.
+Computer Networks (BCS502)
+Department of CSE, CEC 9
+Classful Addressing
+➔ When the Internet started, an IPv4 address was designed with a fixed-length prefix, but to
+accommodate both small and large networks, three fixed-length prefixes were designed
+instead of one (n = 8, n = 16, and n = 24). The whole address space was divided into five
+classes (class A, B, C, D, and E). This scheme is referred to as classful addressing.
+➔ In class A, the network length is 8 bits, but since the first bit, which is 0, defines the class,
+we can have only seven bits as the network identifier. This means there are only 27 = 128
+networks in the world that can have a class A address.
+➔ In class B, the network length is 16 bits, but since the first two bits, which are (10)2,
+define the class, we can have only 14 bits as the network identifier. This means there are
+only 214 = 16,384 networks in the world that can have a class B address.
+➔ All addresses that start with (110)2 belong to class C. In class C, the network length is 24
+bits, but since three bits define the class, we can have only 21 bits as the network
+identifier. This means there are 221 = 2,097,152 networks in the world that can have a
+class C address.
+Class D is not divided into prefix and suffix. It is used for multicast addresses. All addresses that
+start with 1111 in binary belong to class E. As in Class D, Class E is not divided into prefix and
+suffix and is used as reserve.
+Address Depletion
+Classful addressing became obsolete due to address depletion. The inefficient distribution of
+addresses led to a rapid shortage. For example, Class A, which could only be assigned to 128
+organizations, provided more addresses (16.7 million per network) than most needed, resulting in
+wasted space. Class B, for midsize organizations, also had many unused addresses. Class C's
+flaw was offering too few addresses (256 per network), making it impractical for many
+companies. Class E was rarely used, leading to further waste.
+Computer Networks (BCS502)
+Department of CSE, CEC 10
+Subnetting and Supernetting
+Two strategies were proposed to address depletion: subnetting and supernetting. Subnetting
+divides large blocks (Class A or B) into smaller subnets with longer prefixes, but it failed
+because large organizations didn't want to share unused addresses. Supernetting combined
+multiple Class C blocks to create larger blocks for organizations needing more than 256
+addresses, but this made packet routing more complex and also proved ineffective.
+Advantage of Classful Addressing
+Although classful addressing had several problems and became obsolete, it had one advantage:
+Given an address, we can easily find the class of the address and, since the prefix length for each
+class is fixed, we can find the prefix length immediately.
+Classless Addressing
+Subnetting and supernetting didn't fully solve address depletion. As the Internet grew, it became
+clear that a larger address space was needed, leading to the development of IPv6 as a long-term
+solution. However, a short-term fix was classless addressing, which kept IPv4 but removed
+class boundaries to distribute addresses more fairly.
+ISPs played a role in this change, providing Internet access by subdividing large address ranges
+and assigning smaller blocks (1, 2, 4, etc.) to customers. Classless addressing, introduced in
+1996, allows for variable-length blocks of addresses (e.g., 1, 2, 4, or 128). The prefix of the
+address identifies the network, while the suffix identifies the device. The number of addresses in
+each block must be a power of 2, and the blocks are non-overlapping.
+In classless addressing, the prefix length is variable, ranging from 0 to 32. A shorter prefix
+indicates a larger network, while a longer prefix means a smaller network. Classless addressing
+can be applied to classful addressing by treating Class A as having a prefix of 8, Class B with a
+prefix of 16, and so on.
+Prefix Length and Slash Notation (CIDR)
+In classless addressing, the prefix length (n) is added to the address, separated by a slash, known
+as slash notation or CIDR (Classless Inter-Domain Routing). For example, in 167.199.170.82/27,
+"27" is the prefix length. This notation is necessary since the address alone does not define the
+block.
+To extract information from a classless address:
+Number of addresses = 2^(32 - n)
+First address: Keep the first n bits, set the rest to 0.
+Last address: Keep the first n bits, set the rest to 1.
+For 167.199.170.82/27, there are 32 addresses in the block.
+Computer Networks (BCS502)
+Department of CSE, CEC 11
+Extracting Information from an Address
+Given any address in the block, we normally like to know three pieces of information
+about the block to which the address belongs: the number of addresses, the first address
+in the block, and the last address. Since the value of prefix length, n, is given, we can
+easily find these three pieces of information, as shown in Figure 18.21.
+1. The number of addresses in the block is found as N = 232−n .
+2. To find the first address, we keep the n leftmost bits and set the (32 − n) rightmost bits
+all to 0s.
+3. To find the last address, we keep the n leftmost bits and set the (32 − n) rightmost bits all
+to 1s.
+Example 1
+A classless address is given as 167.199.170.82/27. We can find the above three pieces of
+information as follows. The number of addresses in the network is 232 − n = 25 = 32 addresses.
+Address Mask
+Another way to find the first and last addresses in the block is to use the address mask. The
+address mask is a 32-bit number in which the n leftmost bits are set to 1s and the rest of the bits
+(32 − n) are set to 0s. A computer can easily find the address mask because it is the complement
+of (232 − n − 1). The reason for defining a mask in this way is that it can be used by a computer
+program to extract the information in a block, using the three bit-wise operations NOT, AND,
+and OR.
+1. The number of addresses in the block N = NOT (mask) + 1.
+Computer Networks (BCS502)
+Department of CSE, CEC 12
+2. The first address in the block = (Any address in the block) AND (mask).
+3. The last address in the block = (Any address in the block) OR [(NOT (mask)].
+Example 2
+We repeat Example 1 using the mask. The mask in dotted-decimal notation is 256.256.256.224.
+The AND, OR, and NOT operations can be applied to individual bytes using calculators and
+applets at the book website.
+Example 3
+In classless addressing, an address cannot per se define the block the address belongs to. For
+example, the address 230.8.24.56 can belong to many blocks. Some of them are shown below
+with the value of the prefix associated with that block.
+Network Address
+The above examples show that, given any address, we can find all information about the block.
+The first address, the network address, is particularly important because it is used in routing a
+packet to its destination network. For the moment, let us assume that an internet is made of m
+networks and a router with m interfaces. When a packet arrives at the router from any source
+host, the router needs to know to which network the packet should be sent: from which interface
+the packet should be sent out. When the packet arrives at the network, it reaches its destination
+host using another strategy that we discuss later. Figure shows the idea.
+Computer Networks (BCS502)
+Department of CSE, CEC 13
+After the network address has been found, the router consults its forwarding table to find the
+corresponding interface from which the packet should be sent out. The network address is
+actually the identifier of the network; each network is identified by its network address.
+Block Allocation
+Block allocation is managed by the Internet Corporation for Assigned Names and Numbers
+(ICANN), which assigns large blocks of addresses to Internet Service Providers (ISPs) rather
+than individual users. For CIDR (Classless Inter-Domain Routing) to function correctly, two key
+restrictions are applied to the allocated block:
+1. The number of requested addresses, N, needs to be a power of 2. The reason is that N =
+232 − n or n = 32 − log2N. If N is not a power of 2, we cannot have an integer value for
+n.
+2. The requested block must be allocated where enough contiguous addresses are available.
+The first address in the block must be divisible by the total number of addresses. This
+ensures the first address is the prefix followed by (32 − n) zeros, making it divisible by
+the block size.
+first address = (prefix in decimal) × 232 − n = (prefix in decimal) × N.
+Example
+An ISP has requested a block of 1000 addresses. Since 1000 is not a power of 2, 1024 addresses
+are granted. The prefix length is calculated as n = 32 − log21024 = 22. An available block,
+18.14.12.0/22, is granted to the ISP. It can be seen that the first address in decimal is
+302,910,464, which is divisible by 1024.
+Subnetting
+More levels of hierarchy can be created using subnetting. An organization (or an ISP) that is
+granted a range of addresses may divide the range into several subranges and assign each
+subrange to a subnetwork (or subnet). Note that nothing stops the organization from creating
+more levels. A subnetwork can be divided into several sub-subnetworks. A sub-subnetwork can
+be divided into several sub-sub-subnetworks, and so on.
+Designing Subnets
+The subnetworks in a network should be carefully designed to enable the routing of pack
+ets. We assume the total number of addresses granted to the organization is N, the prefix
+length is n, the assigned number of addresses to each subnetwork is Nsub, and the prefix
+length for each subnetwork is nsub. Then the following steps need to be carefully followed
+to guarantee the proper operation of the subnetworks.
+1. The number of addresses in each subnetwork should be a power of 2.
+2. The prefix length for each subnetwork should be found using the following formula: first
+address = (prefix in decimal) × 232 − n = (prefix in decimal) × N.
+nsub = 32 − log2Nsub
+Computer Networks (BCS502)
+Department of CSE, CEC 14
+3. The starting address in each subnetwork should be divisible by the number of addresses
+in that subnetwork. This can be achieved if we first assign addresses to larger
+subnetworks.
+Finding Information about Each Subnetwork
+After designing the subnetworks, the information about each subnetwork, such as first and last
+address, can be found using the process we described to find the information about each network
+in the Internet.
+Computer Networks (BCS502)
+Department of CSE, CEC 15
+Address Aggregation
+One of the advantages of the CIDR strategy is address aggregation (sometimes called address
+summarization or route summarization). When blocks of addresses are combined to create a
+larger block, routing can be done based on the prefix of the larger block. ICANN assigns a large
+block of addresses to an ISP. Each ISP in turn divides its assigned block into smaller subblocks
+and grants the subblocks to its customers.
+Example
+Figure 18.24 shows how four small blocks of addresses are assigned to four organizations by an
+. The ISP combines these four blocks into one single block and advertises the larger block to
+the rest of the world. Any packet destined for this larger block should be sent to this ISP. It is the
+responsibility of the ISP to forward the packet to the appropriate organization. This is similar to
+routing we ISPcan find in a postal network. All packages coming from outside a country are sent
+first to the capital and then distributed to the corresponding destination.
+Special Addresses
+1. This-host Address (0.0.0.0/32): Used when a host doesn’t know its own address.
+2. Limited-broadcast Address (255.255.255.255/32): Used to send a datagram to all
+devices within a network. Routers block this outside the network.
+3. Loopback Address (127.0.0.0/8): Used for testing software on the same host; packets
+never leave the host.
+4. Private Addresses: Reserved for internal use (e.g., 10.0.0.0/8, 172.16.0.0/12,
+192.168.0.0/16, 169.254.0.0/16); used with NAT.
+5ps.Computer Networks (BCS502)
+Department of CSE, CEC 1
+Module 3
+Network Layer
+Introduction to network layer
+The network layer in the TCP/IP protocol suite is responsible for the host-to-host delivery of
+datagrams. It provides services to the transport layer and receives services from the data-link
+layer.
+The following are the services provided by the network layer
+1. Packetizing
+The first duty of the network layer is definitely packetizing: encapsulating the
+payload(data received from upper layer) in a network-layer packet at the source and
+decapsulating the payload from the network-layer packet at the destination.
+2. Routing
+The network layer is responsible for routing the packet from its source to the destination.
+There will be more than one route from the source to the destination. The network layer
+is responsible for finding the best one among these possible routes.
+3. Forwarding
+Forwarding can be defined as the action applied by each router when a packet arrives at
+one of its interfaces. The decision-making table a router normally uses for applying this
+action is sometimes called the forwarding table and sometimes the routing table.
+Computer Networks (BCS502)
+Department of CSE, CEC 2
+Other Services
+1. Error Control
+2. Flow Control
+3. Congestion Control
+Congestion in the network layer is a situation in which too many datagrams are present in
+an area of the Internet. Congestion may occur if the number of datagrams sent by source
+computers is beyond the capacity of the network or routers.
+4. Quality of Service
+As the Internet has allowed new applications such as multimedia communication (in
+particular real-time communication of audio and video), the quality of service (QoS) of
+the communication has become more and more important. The Internet has thrived by
+providing better quality of service to support these applications.
+5. Security
+PACKET SWITCHING
+When the Internet was first designed, the network layer provided a connectionless service. Each
+packet is treated independently, with no relationship to other packets. The network layer’s role is
+to deliver packets from the source to the destination, and packets may take different paths to get
+there.
+Computer Networks (BCS502)
+Department of CSE, CEC 3
+At the network layer, routers act like switches, connecting an input port to one or more output
+ports, similar to how an electrical switch works. In data communication, there are two main
+switching types: circuit switching and packet switching. Circuit switching is mostly used at the
+physical layer, but at the network layer, only packet switching is used because data is sent as
+packets.
+When a message is sent from one device to another, it is divided into packets. The source sends
+these packets one by one, and the destination waits for all packets to arrive before reconstructing
+the message. To send the packets, the network uses two routing methods: the datagram
+approach and the virtual circuit approach.
+.
+Datagram Approach: Connectionless Service
+➔ When the network layer provides a connectionless service, each packet traveling in the
+Internet is an independent entity; there is no relationship between packets belonging to
+the same message.
+➔ The switches in this type of network are called routers.
+➔ A packet belonging to a message may be followed by a packet belonging to the same
+message or to a different message.
+➔ A packet may be followed by a packet coming from the same or from a different source.
+➔ Each packet is routed based on the information contained in its header: source and
+destination addresses. The destination address defines where it should go; the source
+address defines where it comes from. T
+➔ he router in this case routes the packet based only on the destination address. The source
+address may be used to send an error message to the source if the packet is discarded.
+➔ Figure shows the forwarding process in a router in this case. We have used symbolic
+addresses such as A and B.
+Computer Networks (BCS502)
+Department of CSE, CEC 4
+Virtual-Circuit Approach: Connection-Oriented Service
+➔ In a connection-oriented service (also called virtual-circuit approach), there is a relation-
+ship between all packets belonging to a message.
+➔ Before all datagrams in a message can be sent, a virtual connection should be set up to
+define the path for the datagrams.
+➔ After connection setup, the datagrams can all follow the same path.
+➔ In this type of service, not only must the packet contain the source and destination
+addresses, it must also contain a flow label, a virtual circuit identifier that defines the
+virtual path the packet should follow.
+Each packet is forwarded based on a label in the packet. In a connection-oriented design, we
+assume the packet has a label when it reaches the router. The router uses this label, also called a
+virtual circuit identifier, to decide where to send the packet next.
+Computer Networks (BCS502)
+Department of CSE, CEC 5
+To create a connection-oriented service, a three-phase process is used: setup, data transfer, and
+teardown.
+Setup Phase
+In the setup phase, a router creates an entry for a virtual circuit. For example, suppose source A
+needs to create a virtual circuit to destination B. Two auxiliary packets need to be exchanged
+between the sender and the receiver: the request packet and the acknowledgment packet.
+Request packet
+A request packet is sent from the source to the destination. This auxiliary packet carries the
+source and destination addresses.
+1. Source A sends a request packet to router R1.
+2. Router R1 receives the request packet. It knows that a packet going from A to B goes out
+through port 3. How the router has obtained this information is a point covered later. For
+the moment, assume that it knows the output port. The router creates an entry in its table
+for this virtual circuit, but it is only able to fill three of the four columns. The router
+assigns the incoming port (1) and chooses an avail- able incoming label (14) and the
+Computer Networks (BCS502)
+Department of CSE, CEC 6
+outgoing port (3). It does not yet know the outgo- ing label, which will be found during
+the acknowledgment step. The router then forwards the packet through port 3 to router
+R3.
+3. Router R3 receives the setup request packet. The same events happen here as at router
+R1; three columns of the table are completed: in this case, incoming port (1), incoming
+label (66), and outgoing port (3).
+4. Router R4 receives the setup request packet. Again, three columns are completed:
+incoming port (1), incoming label (22), and outgoing port (4).
+5. Destination B receives the setup packet, and if it is ready to receive packets from A, it
+assigns a label to the incoming packets that come from A, in this case 77. This label lets
+the destination know that the packets come from A, and not from other sources.
+Acknowledgment Packet
+A special packet, called the acknowledgment packet, completes the entries in the switching
+tables.
+1. The destination sends an acknowledgment to router R4. The acknowledgment carries the
+global source and destination addresses so the router knows which entry in the table is to
+be completed. The packet also carries label 77, chosen by the destination as the incoming
+label for packets from A. Router R4 uses this label to complete the outgoing label column
+for this entry. Note that 77 is the incoming label for destination B, but the outgoing label
+for router R4.
+2. Router R4 sends an acknowledgment to router R3 that contains its incoming label in the
+table, chosen in the setup phase. Router R3 uses this as the outgoing label in the table.
+3. Router R3 sends an acknowledgment to router R1 that contains its incoming label in the
+table, chosen in the setup phase. Router R1 uses this as the outgoing label in the table.
+Computer Networks (BCS502)
+Department of CSE, CEC 7
+4. Finally, router R1 sends an acknowledgment to source A that contains its incoming label
+in the table, chosen in the setup phase.
+5. The source uses this as the outgoing label for the data packets to be sent to destination B.
+Data-Transfer Phase
+The second phase is called the data-transfer phase. After all routers have created their forwarding
+table for a specific virtual circuit, then the network-layer packets belonging to one message can
+be sent one after another.
+Teardown Phase
+In the teardown phase, source A, after sending all packets to B, sends a special packet called a
+teardown packet. Destination B responds with a confirmation packet. All routers delete the
+corresponding entries from their tables.
+IPV4 ADDRESSES
+The identifier used in the IP layer of the TCP/IP protocol suite to identify the connection of each
+device to the Internet is called the Internet address or IP address. An IPv4 address is a 32-bit
+address that uniquely and universally defines the connection of a host or a router to the Internet.
+The IP address is the address of the connection, not the host or the router, because if the device is
+moved to another network, the IP address may be changed.
+IPv4 addresses are unique in the sense that each address defines one, and only one, connection to
+the Internet. If a device has two connections to the Internet, via two networks, it has two IPv4
+addresses. IPv4 addresses are universal in the sense that the addressing system must be accepted
+by any host that wants to be connected to the Internet.
+Address Space
+A protocol like IPv4 that defines addresses has an address space. An address space is the total
+number of addresses used by the protocol. If a protocol uses b bits to define an address, the
+address space is 2b because each bit can have two different values (0 or 1).
+IPv4 uses 32-bit addresses, which means that the address space is 232 or 4,294,967,296 (more
+than four billion). If there were no restrictions, more than 4 billion devices could be connected to
+the Internet.
+Notation
+There are three common notations to show an IPv4 address: binary notation (base 2), dotted-
+decimal notation (base 256), and hexadecimal notation (base 16). In binary notation, an IPv4
+address is displayed as 32 bits.
+To make the address more readable, one or more spaces are usually inserted between each octet
+(8 bits). Each octet is often referred to as a byte. To make the IPv4 address more compact and
+easier to read, it is usually written in decimal form with a decimal point (dot) separating the
+bytes. This format is referred to as dotted-decimal notation. Note that because each byte (octet) is
+only 8 bits, each number in the dotted-decimal notation is between 0 and 255. We sometimes see
+Computer Networks (BCS502)
+Department of CSE, CEC 8
+an IPv4 address in hexadecimal notation. Each hexadecimal digit is equivalent to four bits. This
+means that a 32-bit address has 8 hexadecimal digits. This notation is often used in network
+programming.
+Hierarchy in Addressing
+In any communication network that involves delivery, such as a telephone network or a postal
+network, the addressing system is hierarchical. In a postal network, the postal address (mailing
+address) includes the country, state, city, street, house number, and the name of the mail
+recipient. Similarly, a telephone number is divided into the country code, area code, local
+exchange, and the connection.
+A 32-bit IPv4 address is also hierarchical, but divided only into two parts. The first part of the
+address, called the prefix, defines the network; the second part of the address, called the suffix,
+defines the node (connection of a device to the Internet). Figure shows the prefix and suffix of a
+32-bit IPv4 address. The prefix length is n bits and the suffix length is (32 − n) bits.
+A prefix can be fixed length or variable length. The network identifier in the IPv4 was first
+designed as a fixed-length prefix. This scheme, which is now obsolete, is referred to as classful
+addressing. The new scheme, which is referred to as classless addressing, uses a variable-length
+network prefix. First, we briefly discuss classful addressing; then we concentrate on classless
+addressing.
+Computer Networks (BCS502)
+Department of CSE, CEC 9
+Classful Addressing
+➔ When the Internet started, an IPv4 address was designed with a fixed-length prefix, but to
+accommodate both small and large networks, three fixed-length prefixes were designed
+instead of one (n = 8, n = 16, and n = 24). The whole address space was divided into five
+classes (class A, B, C, D, and E). This scheme is referred to as classful addressing.
+➔ In class A, the network length is 8 bits, but since the first bit, which is 0, defines the class,
+we can have only seven bits as the network identifier. This means there are only 27 = 128
+networks in the world that can have a class A address.
+➔ In class B, the network length is 16 bits, but since the first two bits, which are (10)2,
+define the class, we can have only 14 bits as the network identifier. This means there are
+only 214 = 16,384 networks in the world that can have a class B address.
+➔ All addresses that start with (110)2 belong to class C. In class C, the network length is 24
+bits, but since three bits define the class, we can have only 21 bits as the network
+identifier. This means there are 221 = 2,097,152 networks in the world that can have a
+class C address.
+Class D is not divided into prefix and suffix. It is used for multicast addresses. All addresses that
+start with 1111 in binary belong to class E. As in Class D, Class E is not divided into prefix and
+suffix and is used as reserve.
+Address Depletion
+Classful addressing became obsolete due to address depletion. The inefficient distribution of
+addresses led to a rapid shortage. For example, Class A, which could only be assigned to 128
+organizations, provided more addresses (16.7 million per network) than most needed, resulting in
+wasted space. Class B, for midsize organizations, also had many unused addresses. Class C's
+flaw was offering too few addresses (256 per network), making it impractical for many
+companies. Class E was rarely used, leading to further waste.
+Computer Networks (BCS502)
+Department of CSE, CEC 10
+Subnetting and Supernetting
+Two strategies were proposed to address depletion: subnetting and supernetting. Subnetting
+divides large blocks (Class A or B) into smaller subnets with longer prefixes, but it failed
+because large organizations didn't want to share unused addresses. Supernetting combined
+multiple Class C blocks to create larger blocks for organizations needing more than 256
+addresses, but this made packet routing more complex and also proved ineffective.
+Advantage of Classful Addressing
+Although classful addressing had several problems and became obsolete, it had one advantage:
+Given an address, we can easily find the class of the address and, since the prefix length for each
+class is fixed, we can find the prefix length immediately.
+Classless Addressing
+Subnetting and supernetting didn't fully solve address depletion. As the Internet grew, it became
+clear that a larger address space was needed, leading to the development of IPv6 as a long-term
+solution. However, a short-term fix was classless addressing, which kept IPv4 but removed
+class boundaries to distribute addresses more fairly.
+ISPs played a role in this change, providing Internet access by subdividing large address ranges
+and assigning smaller blocks (1, 2, 4, etc.) to customers. Classless addressing, introduced in
+1996, allows for variable-length blocks of addresses (e.g., 1, 2, 4, or 128). The prefix of the
+address identifies the network, while the suffix identifies the device. The number of addresses in
+each block must be a power of 2, and the blocks are non-overlapping.
+In classless addressing, the prefix length is variable, ranging from 0 to 32. A shorter prefix
+indicates a larger network, while a longer prefix means a smaller network. Classless addressing
+can be applied to classful addressing by treating Class A as having a prefix of 8, Class B with a
+prefix of 16, and so on.
+Prefix Length and Slash Notation (CIDR)
+In classless addressing, the prefix length (n) is added to the address, separated by a slash, known
+as slash notation or CIDR (Classless Inter-Domain Routing). For example, in 167.199.170.82/27,
+"27" is the prefix length. This notation is necessary since the address alone does not define the
+block.
+To extract information from a classless address:
+Number of addresses = 2^(32 - n)
+First address: Keep the first n bits, set the rest to 0.
+Last address: Keep the first n bits, set the rest to 1.
+For 167.199.170.82/27, there are 32 addresses in the block.
+Computer Networks (BCS502)
+Department of CSE, CEC 11
+Extracting Information from an Address
+Given any address in the block, we normally like to know three pieces of information
+about the block to which the address belongs: the number of addresses, the first address
+in the block, and the last address. Since the value of prefix length, n, is given, we can
+easily find these three pieces of information, as shown in Figure 18.21.
+1. The number of addresses in the block is found as N = 232−n .
+2. To find the first address, we keep the n leftmost bits and set the (32 − n) rightmost bits
+all to 0s.
+3. To find the last address, we keep the n leftmost bits and set the (32 − n) rightmost bits all
+to 1s.
+Example 1
+A classless address is given as 167.199.170.82/27. We can find the above three pieces of
+information as follows. The number of addresses in the network is 232 − n = 25 = 32 addresses.
+Address Mask
+Another way to find the first and last addresses in the block is to use the address mask. The
+address mask is a 32-bit number in which the n leftmost bits are set to 1s and the rest of the bits
+(32 − n) are set to 0s. A computer can easily find the address mask because it is the complement
+of (232 − n − 1). The reason for defining a mask in this way is that it can be used by a computer
+program to extract the information in a block, using the three bit-wise operations NOT, AND,
+and OR.
+1. The number of addresses in the block N = NOT (mask) + 1.
+Computer Networks (BCS502)
+Department of CSE, CEC 12
+2. The first address in the block = (Any address in the block) AND (mask).
+3. The last address in the block = (Any address in the block) OR [(NOT (mask)].
+Example 2
+We repeat Example 1 using the mask. The mask in dotted-decimal notation is 256.256.256.224.
+The AND, OR, and NOT operations can be applied to individual bytes using calculators and
+applets at the book website.
+Example 3
+In classless addressing, an address cannot per se define the block the address belongs to. For
+example, the address 230.8.24.56 can belong to many blocks. Some of them are shown below
+with the value of the prefix associated with that block.
+Network Address
+The above examples show that, given any address, we can find all information about the block.
+The first address, the network address, is particularly important because it is used in routing a
+packet to its destination network. For the moment, let us assume that an internet is made of m
+networks and a router with m interfaces. When a packet arrives at the router from any source
+host, the router needs to know to which network the packet should be sent: from which interface
+the packet should be sent out. When the packet arrives at the network, it reaches its destination
+host using another strategy that we discuss later. Figure shows the idea.
+Computer Networks (BCS502)
+Department of CSE, CEC 13
+After the network address has been found, the router consults its forwarding table to find the
+corresponding interface from which the packet should be sent out. The network address is
+actually the identifier of the network; each network is identified by its network address.
+Block Allocation
+Block allocation is managed by the Internet Corporation for Assigned Names and Numbers
+(ICANN), which assigns large blocks of addresses to Internet Service Providers (ISPs) rather
+than individual users. For CIDR (Classless Inter-Domain Routing) to function correctly, two key
+restrictions are applied to the allocated block:
+1. The number of requested addresses, N, needs to be a power of 2. The reason is that N =
+232 − n or n = 32 − log2N. If N is not a power of 2, we cannot have an integer value for
+n.
+2. The requested block must be allocated where enough contiguous addresses are available.
+The first address in the block must be divisible by the total number of addresses. This
+ensures the first address is the prefix followed by (32 − n) zeros, making it divisible by
+the block size.
+first address = (prefix in decimal) × 232 − n = (prefix in decimal) × N.
+Example
+An ISP has requested a block of 1000 addresses. Since 1000 is not a power of 2, 1024 addresses
+are granted. The prefix length is calculated as n = 32 − log21024 = 22. An available block,
+18.14.12.0/22, is granted to the ISP. It can be seen that the first address in decimal is
+302,910,464, which is divisible by 1024.
+Subnetting
+More levels of hierarchy can be created using subnetting. An organization (or an ISP) that is
+granted a range of addresses may divide the range into several subranges and assign each
+subrange to a subnetwork (or subnet). Note that nothing stops the organization from creating
+more levels. A subnetwork can be divided into several sub-subnetworks. A sub-subnetwork can
+be divided into several sub-sub-subnetworks, and so on.
+Designing Subnets
+The subnetworks in a network should be carefully designed to enable the routing of pack
+ets. We assume the total number of addresses granted to the organization is N, the prefix
+length is n, the assigned number of addresses to each subnetwork is Nsub, and the prefix
+length for each subnetwork is nsub. Then the following steps need to be carefully followed
+to guarantee the proper operation of the subnetworks.
+1. The number of addresses in each subnetwork should be a power of 2.
+2. The prefix length for each subnetwork should be found using the following formula: first
+address = (prefix in decimal) × 232 − n = (prefix in decimal) × N.
+nsub = 32 − log2Nsub
+Computer Networks (BCS502)
+Department of CSE, CEC 14
+3. The starting address in each subnetwork should be divisible by the number of addresses
+in that subnetwork. This can be achieved if we first assign addresses to larger
+subnetworks.
+Finding Information about Each Subnetwork
+After designing the subnetworks, the information about each subnetwork, such as first and last
+address, can be found using the process we described to find the information about each network
+in the Internet.
+Computer Networks (BCS502)
+Department of CSE, CEC 15
+Address Aggregation
+One of the advantages of the CIDR strategy is address aggregation (sometimes called address
+summarization or route summarization). When blocks of addresses are combined to create a
+larger block, routing can be done based on the prefix of the larger block. ICANN assigns a large
+block of addresses to an ISP. Each ISP in turn divides its assigned block into smaller subblocks
+and grants the subblocks to its customers.
+Example
+Figure 18.24 shows how four small blocks of addresses are assigned to four organizations by an
+. The ISP combines these four blocks into one single block and advertises the larger block to
+the rest of the world. Any packet destined for this larger block should be sent to this ISP. It is the
+responsibility of the ISP to forward the packet to the appropriate organization. This is similar to
+routing we ISPcan find in a postal network. All packages coming from outside a country are sent
+first to the capital and then distributed to the corresponding destination.
+Special Addresses
+1. This-host Address (0.0.0.0/32): Used when a host doesn’t know its own address.
+2. Limited-broadcast Address (255.255.255.255/32): Used to send a datagram to all
+devices within a network. Routers block this outside the network.
+3. Loopback Address (127.0.0.0/8): Used for testing software on the same host; packets
+never leave the host.
+4. Private Addresses: Reserved for internal use (e.g., 10.0.0.0/8, 172.16.0.0/12,
+192.168.0.0/16, 169.254.0.0/16); used with NAT.
+5ps.

@@ -1,0 +1,92 @@
+[2025-11-10 11:15:04] Requested model: gemma2:latest | HTTP: 200 | curlErr: none
+[2025-11-10 11:15:04] Ollama raw response: {"model":"gemma2:latest","created_at":"2025-11-10T10:15:04.2316296Z","message":{"role":"assistant","content":"[\n  {\n    \"question\": \"What is the primary function of the network layer in the TCP/IP protocol suite?\",\n    \"options\": [\n      \"A) To provide a user interface for interacting with the network\",\n      \"B) To manage and control the physical transmission of data over cables\",\n      \"C) To ensure reliable delivery of data from one host to another\",\n      \"D) To enable communication between different applications on the same device\"\n    ],\n    \"answer\": \"C\"\n  },\n  {\n    \"question\": \"Which of the following is NOT a service provided by the network layer?\",\n    \"options\": [\n      \"A) Packetizing\",\n      \"B) Routing\",\n      \"C) Flow control\",\n      \"D) Displaying web pages\"\n    ],\n    \"answer\": \"D\"\n  },\n  {\n    \"question\": \"What is the purpose of forwarding in the context of network layer operation?\",\n    \"options\": [\n      \"A) To determine the best route for a packet to take\",\n      \"B) To encapsulate data into packets at the source\",\n      \"C) To process incoming packets and send them out on appropriate interfaces\",\n      \"D) To recover lost or corrupted data during transmission\"\n    ],\n    \"answer\": \"C\"\n  },\n  {\n    \"question\": \"What type of switching is primarily used at the network layer?\",\n    \"options\": [\n      \"A) Circuit switching\",\n      \"B) Message switching\",\n      \"C) Packet switching\",\n      \"D) Fast switching\"\n    ],\n    \"answer\": \"C\"\n  },\n  {\n    \"question\": \"In the datagram approach to routing, how is each packet processed?\",\n    \"options\": [\n      \"A) It is treated as part of a larger connection and routed based on established paths\",\n      \"B) It is forwarded independently based on its destination address\",\n      \"C) It is prioritized based on the type of application generating it\",\n      \"D) It is queued until all packets belonging to the same message have arrived\"\n    ],\n    \"answer\": \"B\"\n  }\n]"},"done":true,"done_reason":"stop","total_duration":48683554100,"load_duration":425338900,"prompt_eval_count":1037,"prompt_eval_duration":3247482800,"eval_count":486,"eval_duration":42759057700}
+[2025-11-10 11:15:04] Request headers: Array
+(
+    [Host] => localhost
+    [Connection] => keep-alive
+    [Content-Length] => 53
+    [sec-ch-ua-platform] => "Windows"
+    [User-Agent] => Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36
+    [sec-ch-ua] => "Chromium";v="142", "Google Chrome";v="142", "Not_A Brand";v="99"
+    [Content-Type] => application/x-www-form-urlencoded; charset=UTF-8
+    [sec-ch-ua-mobile] => ?0
+    [Accept] => */*
+    [Origin] => http://localhost
+    [Sec-Fetch-Site] => same-origin
+    [Sec-Fetch-Mode] => cors
+    [Sec-Fetch-Dest] => empty
+    [Referer] => http://localhost/LMSPORTAL/dashboard/student_materials.php
+    [Accept-Encoding] => gzip, deflate, br, zstd
+    [Accept-Language] => en-IN,en-GB;q=0.9,en-US;q=0.8,en;q=0.7,kn;q=0.6,hi;q=0.5
+    [Cookie] => Studio-88b15b61=8ca63c5f-a9c4-4882-a8d8-5ede8bc4364a; PHPSESSID=io4l3mqsch2ujoju9nskri81vu
+)
+
+[2025-11-10 11:15:48] Requested model: gemma2:latest | HTTP: 200 | curlErr: none
+[2025-11-10 11:15:48] Ollama raw response: {"model":"gemma2:latest","created_at":"2025-11-10T10:15:48.2555522Z","message":{"role":"assistant","content":"[\n  {\n    \"question\": \"What is the primary function of the network layer in the TCP/IP protocol suite?\",\n    \"options\": [\n      \"A) To provide a user interface for accessing the internet\",\n      \"B) To handle data encryption and decryption\",\n      \"C) To ensure reliable delivery of datagrams from source to destination\",\n      \"D) To manage the physical connections between devices\"\n    ],\n    \"answer\": \"C\"\n  },\n  {\n    \"question\": \"Which of the following is NOT a service provided by the network layer?\",\n    \"options\": [\n      \"A) Routing\",\n      \"B) Forwarding\",\n      \"C) Packetizing\",\n      \"D) File sharing\"\n    ],\n    \"answer\": \"D\"\n  },\n  {\n    \"question\": \"What is the term for the action taken by a router when a packet arrives at one of its interfaces?\",\n    \"options\": [\n      \"A) Packetizing\",\n      \"B) Forwarding\",\n      \"C) Routing\",\n      \"D) Congestion control\"\n    ],\n    \"answer\": \"B\"\n  },\n  {\n    \"question\": \"What is congestion in the context of network layer?\",\n    \"options\": [\n      \"A) A situation where too many datagrams are present in an area of the internet\",\n      \"B) The process of dividing a message into packets\",\n      \"C) The ability to prioritize different types of traffic\",\n      \"D) The security measures used to protect data transmission\"\n    ],\n    \"answer\": \"A\"\n  },\n  {\n    \"question\": \"Which switching type is primarily used at the network layer?\",\n    \"options\": [\n      \"A) Circuit switching\",\n      \"B) Packet switching\",\n      \"C) Message switching\",\n      \"D) Virtual circuit switching\"\n    ],\n    \"answer\": \"B\"\n  }\n]"},"done":true,"done_reason":"stop","total_duration":53457882000,"load_duration":360388400,"prompt_eval_count":1037,"prompt_eval_duration":85613500,"eval_count":440,"eval_duration":41869708200}
+[2025-11-10 11:15:48] Request headers: Array
+(
+    [Host] => localhost
+    [Connection] => keep-alive
+    [Content-Length] => 53
+    [sec-ch-ua-platform] => "Windows"
+    [User-Agent] => Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36
+    [sec-ch-ua] => "Chromium";v="142", "Google Chrome";v="142", "Not_A Brand";v="99"
+    [Content-Type] => application/x-www-form-urlencoded; charset=UTF-8
+    [sec-ch-ua-mobile] => ?0
+    [Accept] => */*
+    [Origin] => http://localhost
+    [Sec-Fetch-Site] => same-origin
+    [Sec-Fetch-Mode] => cors
+    [Sec-Fetch-Dest] => empty
+    [Referer] => http://localhost/LMSPORTAL/dashboard/student_materials.php
+    [Accept-Encoding] => gzip, deflate, br, zstd
+    [Accept-Language] => en-IN,en-GB;q=0.9,en-US;q=0.8,en;q=0.7,kn;q=0.6,hi;q=0.5
+    [Cookie] => Studio-88b15b61=8ca63c5f-a9c4-4882-a8d8-5ede8bc4364a; PHPSESSID=io4l3mqsch2ujoju9nskri81vu
+)
+
+[2025-11-10 11:18:34] Requested model: gemma2:latest | HTTP: 200 | curlErr: none
+[2025-11-10 11:18:34] Ollama raw response: {"model":"gemma2:latest","created_at":"2025-11-10T10:18:34.3333609Z","message":{"role":"assistant","content":"[\n  {\n    \"question\": \"What is the primary responsibility of the network layer in the TCP/IP protocol suite?\",\n    \"options\": [\n      \"A) To provide error-free data transmission between applications.\",\n      \"B) To manage the physical connection between devices.\",\n      \"C) To deliver datagrams from source to destination host.\",\n      \"D) To handle the segmentation and reassembly of data at the transport layer.\"\n    ],\n    \"answer\": \"C\"\n  },\n  {\n    \"question\": \"Which service provided by the network layer involves finding the best route for a packet to travel from its source to destination?\",\n    \"options\": [\n      \"A) Packetizing\",\n      \"B) Forwarding\",\n      \"C) Routing\",\n      \"D) Error Control\"\n    ],\n    \"answer\": \"C\"\n  },\n  {\n    \"question\": \"What happens when a packet arrives at a router in the network layer?\",\n    \"options\": [\n      \"A) It is immediately forwarded to the destination host.\",\n      \"B) It is discarded if there is congestion on the network.\",\n      \"C) The router consults its forwarding table to determine the next hop.\",\n      \"D) It is encrypted before being sent to the next router.\"\n    ],\n    \"answer\": \"C\"\n  },\n  {\n    \"question\": \"What is congestion in the context of network layer operation?\",\n    \"options\": [\n      \"A) A situation where too many datagrams are present in an area of the Internet.\",\n      \"B) A type of error that occurs during data transmission.\",\n      \"C) The process of dividing a message into smaller packets.\",\n      \"D) The method used to determine the best route for a packet.\"\n    ],\n    \"answer\": \"A\"\n  },\n  {\n    \"question\": \"What type of switching is primarily used at the network layer?\",\n    \"options\": [\n      \"A) Circuit Switching\",\n      \"B) Packet Switching\",\n      \"C) Message Switching\",\n      \"D) Frame Switching\"\n    ],\n    \"answer\": \"B\"\n  }\n]"},"done":true,"done_reason":"stop","total_duration":45758561400,"load_duration":393486200,"prompt_eval_count":1037,"prompt_eval_duration":419258600,"eval_count":484,"eval_duration":42170450100}
+[2025-11-10 11:18:34] Request headers: Array
+(
+    [Host] => localhost
+    [Connection] => keep-alive
+    [Content-Length] => 53
+    [sec-ch-ua-platform] => "Windows"
+    [User-Agent] => Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36
+    [sec-ch-ua] => "Chromium";v="142", "Google Chrome";v="142", "Not_A Brand";v="99"
+    [Content-Type] => application/x-www-form-urlencoded; charset=UTF-8
+    [sec-ch-ua-mobile] => ?0
+    [Accept] => */*
+    [Origin] => http://localhost
+    [Sec-Fetch-Site] => same-origin
+    [Sec-Fetch-Mode] => cors
+    [Sec-Fetch-Dest] => empty
+    [Referer] => http://localhost/LMSPORTAL/dashboard/student_materials.php
+    [Accept-Encoding] => gzip, deflate, br, zstd
+    [Accept-Language] => en-IN,en-GB;q=0.9,en-US;q=0.8,en;q=0.7,kn;q=0.6,hi;q=0.5
+    [Cookie] => Studio-88b15b61=8ca63c5f-a9c4-4882-a8d8-5ede8bc4364a; PHPSESSID=io4l3mqsch2ujoju9nskri81vu
+)
+
+[2025-11-10 11:38:42] Requested model: gemma2:latest | HTTP: 200 | curlErr: none
+[2025-11-10 11:38:42] Ollama raw response: {"model":"gemma2:latest","created_at":"2025-11-10T10:38:42.1206192Z","message":{"role":"assistant","content":"[\n  {\n    \"question\": \"Which of the following is NOT a type of machine learning?\",\n    \"options\": [\n      \"A) Supervised Learning\",\n      \"B) Reinforcement Learning\",\n      \"C) Procedural Programming\",\n      \"D) Unsupervised Learning\"\n    ],\n    \"answer\": \"C\"\n  },\n  {\n    \"question\": \"What is the key idea behind Machine Learning?\",\n    \"options\": [\n      \"A) Systems learn patterns from data and use them for predictions.\",\n      \"B) Explicit programming instructions are used to achieve specific tasks.\",\n      \"C) Machines can directly understand and interpret human language.\",\n      \"D) Data is processed in a predefined manner without learning.\"\n    ],\n    \"answer\": \"A\"\n  },\n  {\n    \"question\": \"Which type of machine learning uses labeled data for training?\",\n    \"options\": [\n      \"A) Supervised Learning\",\n      \"B) Unsupervised Learning\",\n      \"C) Semi-supervised Learning\",\n      \"D) Reinforcement Learning\"\n    ],\n    \"answer\": \"A\"\n  },\n  {\n    \"question\": \"What is a common example of a supervised learning algorithm?\",\n    \"options\": [\n      \"A) K-Means Clustering\",\n      \"B) Linear Regression\",\n      \"C) Apriori Algorithm\",\n      \"D) PCA (Principal Component Analysis)\"\n    ],\n    \"answer\": \"B\"\n  },\n  {\n    \"question\": \"Which type of machine learning involves an agent learning through interactions and rewards?\",\n    \"options\": [\n      \"A) Supervised Learning\",\n      \"B) Unsupervised Learning\",\n      \"C) Semi-supervised Learning\",\n      \"D) Reinforcement Learning\"\n    ],\n    \"answer\": \"D\"\n  }\n]"},"done":true,"done_reason":"stop","total_duration":42828207300,"load_duration":458486700,"prompt_eval_count":743,"prompt_eval_duration":2402257300,"eval_count":413,"eval_duration":38123318100}
+[2025-11-10 11:38:42] Request headers: Array
+(
+    [Host] => localhost
+    [Connection] => keep-alive
+    [Content-Length] => 51
+    [sec-ch-ua-platform] => "Windows"
+    [User-Agent] => Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36
+    [sec-ch-ua] => "Chromium";v="142", "Google Chrome";v="142", "Not_A Brand";v="99"
+    [Content-Type] => application/x-www-form-urlencoded; charset=UTF-8
+    [sec-ch-ua-mobile] => ?0
+    [Accept] => */*
+    [Origin] => http://localhost
+    [Sec-Fetch-Site] => same-origin
+    [Sec-Fetch-Mode] => cors
+    [Sec-Fetch-Dest] => empty
+    [Referer] => http://localhost/LMSPORTAL/dashboard/student_materials.php
+    [Accept-Encoding] => gzip, deflate, br, zstd
+    [Accept-Language] => en-IN,en-GB;q=0.9,en-US;q=0.8,en;q=0.7,kn;q=0.6,hi;q=0.5
+    [Cookie] => Studio-88b15b61=8ca63c5f-a9c4-4882-a8d8-5ede8bc4364a; PHPSESSID=k8gcs22eo6k75ug70ruh11pobo
+)
+

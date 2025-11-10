@@ -1,0 +1,17 @@
+{
+    "name": "pawan/lmsportal",
+    "autoload": {
+        "psr-4": {
+            "Pawan\\Lmsportal\\": "src/"
+        }
+    },
+    "authors": [
+        {
+            "name": "Dhanushree R S",
+            "email": "dhanurs24@gmail.com"
+        }
+    ],
+    "require": {
+        "guzzlehttp/guzzle": "^7.10"
+    }
+}

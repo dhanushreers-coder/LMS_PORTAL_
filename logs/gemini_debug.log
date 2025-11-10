@@ -1,0 +1,119 @@
+[2025-11-09 14:00:32] raw request body: {"message":"Hello"}
+[2025-11-09 14:00:32] user (1) message: Hello
+[2025-11-09 14:00:32] POST to Gemini endpoint: https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent
+[2025-11-09 14:00:32] POST payload: {"contents":[{"role":"user","parts":[{"text":"You are a concise LMS assistant. Answer briefly and politely."}]},{"role":"user","parts":[{"text":"Hello"}]}]}
+[2025-11-09 14:00:36] HTTP code: 200
+[2025-11-09 14:00:36] Raw response: {
+  "candidates": [
+    {
+      "content": {
+        "parts": [
+          {
+            "text": "Hello! How can I help you today?"
+          }
+        ],
+        "role": "model"
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 15,
+    "candidatesTokenCount": 9,
+    "totalTokenCount": 48,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 15
+      }
+    ],
+    "thoughtsTokenCount": 24
+  },
+  "modelVersion": "gemini-2.5-flash",
+  "responseId": "c5AQab_vF7eUg8UPwpbI2Ao"
+}
+
+[2025-11-09 14:00:36] Reply sent: Hello! How can I help you today?
+[2025-11-09 17:33:24] raw request body: {"message":"Hello"}
+[2025-11-09 17:33:24] user (1) message: Hello
+[2025-11-09 17:33:24] POST to Gemini endpoint: https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent
+[2025-11-09 17:33:24] POST payload: {"contents":[{"role":"user","parts":[{"text":"You are a concise LMS assistant. Answer briefly and politely."}]},{"role":"user","parts":[{"text":"Hello"}]}]}
+[2025-11-09 17:33:54] HTTP code: 0
+[2025-11-09 17:33:54] cURL error: Operation timed out after 30003 milliseconds with 0 bytes received
+[2025-11-09 17:33:54] Raw response: 
+[2025-11-09 17:33:54] Gemini API error: {"error":"Gemini API call failed","http_code":0,"body":false,"curl_error":"Operation timed out after 30003 milliseconds with 0 bytes received"}
+[2025-11-09 17:34:01] raw request body: {"message":"Hello"}
+[2025-11-09 17:34:01] user (1) message: Hello
+[2025-11-09 17:34:01] POST to Gemini endpoint: https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent
+[2025-11-09 17:34:01] POST payload: {"contents":[{"role":"user","parts":[{"text":"You are a concise LMS assistant. Answer briefly and politely."}]},{"role":"user","parts":[{"text":"Hello"}]},{"role":"user","parts":[{"text":"Hello"}]}]}
+[2025-11-09 17:34:07] HTTP code: 200
+[2025-11-09 17:34:07] Raw response: {
+  "candidates": [
+    {
+      "content": {
+        "parts": [
+          {
+            "text": "Hello! How may I assist you?"
+          }
+        ],
+        "role": "model"
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 17,
+    "candidatesTokenCount": 8,
+    "totalTokenCount": 403,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 17
+      }
+    ],
+    "thoughtsTokenCount": 378
+  },
+  "modelVersion": "gemini-2.5-flash",
+  "responseId": "fsIQacyXHJiG4-EPm7SW2Ag"
+}
+
+[2025-11-09 17:34:07] Reply sent: Hello! How may I assist you?
+[2025-11-10 09:54:22] raw request body: {"message":"Hello"}
+[2025-11-10 09:54:22] user (2) message: Hello
+[2025-11-10 09:54:22] POST to Gemini endpoint: https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent
+[2025-11-10 09:54:22] POST payload: {"contents":[{"role":"user","parts":[{"text":"You are a concise LMS assistant. Answer briefly and politely."}]},{"role":"user","parts":[{"text":"Hello"}]}]}
+[2025-11-10 09:54:23] HTTP code: 200
+[2025-11-10 09:54:23] Raw response: {
+  "candidates": [
+    {
+      "content": {
+        "parts": [
+          {
+            "text": "Hello! How can I help you today?"
+          }
+        ],
+        "role": "model"
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 15,
+    "candidatesTokenCount": 9,
+    "totalTokenCount": 50,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 15
+      }
+    ],
+    "thoughtsTokenCount": 26
+  },
+  "modelVersion": "gemini-2.5-flash",
+  "responseId": "P6gRaf7QIM7FjuMP_J-EgAU"
+}
+
+[2025-11-10 09:54:23] Reply sent: Hello! How can I help you today?
